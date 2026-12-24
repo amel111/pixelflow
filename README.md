@@ -17,15 +17,15 @@ with Departure Mono.
 **Option A — direct package (from this repository):**
 
 ```sh
-sudo pacman -U pixelflow-beta1.5-1-x86_64.pkg.tar.zst
+sudo pacman -U pixelflow-beta1.5-2-x86_64.pkg.tar.zst
 ```
 
 **Option B — GitHub Releases:** download
-`pixelflow-beta1.5-1-x86_64.pkg.tar.zst` from the
+`pixelflow-beta1.5-2-x86_64.pkg.tar.zst` from the
 [Releases](https://github.com/amel111/pixelflow/releases) page, then:
 
 ```sh
-sudo pacman -U ~/Downloads/pixelflow-beta1.5-1-x86_64.pkg.tar.zst
+sudo pacman -U ~/Downloads/pixelflow-beta1.5-2-x86_64.pkg.tar.zst
 ```
 
 Requirements: Arch Linux `x86_64` with a Wayland or X11 desktop. Dependencies
@@ -229,8 +229,8 @@ The `.pkg.tar.zst` package installs:
 
 ## Version
 
-**beta1.5** — Arch package version `beta1.5-1` (package filename
-`pixelflow-beta1.5-1-x86_64.pkg.tar.zst`).
+**beta1.5** — Arch package version `beta1.5-2` (package filename
+`pixelflow-beta1.5-2-x86_64.pkg.tar.zst`).
 
 ---
 
