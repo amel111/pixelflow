@@ -1,153 +1,108 @@
 # PIXELFLOW
 
-![PIXELFLOW beta1.7](banner.png)
+![PIXELFLOW beta1.7](assets/banner.png)
 
-**beta1.7** · local-first desktop note graph for Linux · Arch Linux package
+**beta1.7**
 
-A local-first note graph that moves like a training run. Obsidian-style
-markdown vault, wiki links, a full file manager, live data cells, a money
-ledger and a living graph made of crisp square pixels — drawn in true black
-with Departure Mono.
+A local-first note graph that moves like a training run. Obsidian-style markdown
+vault, wiki links, note editor, and a living graph made of crisp square pixels.
 
-> This repository is the **public distribution**: the prebuilt Arch Linux
-> package and documentation. The source code is not published here.
-
-## Download & install
-
-**Option A — direct package (from this repository):**
+## Run
 
 ```sh
-sudo pacman -U pixelflow-beta1.7-1-x86_64.pkg.tar.zst
+cd ~/Projects/pixelflow
+./target/release/pixelflow                 # opens the launcher (recents / new vault)
+./target/release/pixelflow ~/SomeFolder    # opens that vault directly
+PIXELFLOW_LAUNCHER=0 ./target/release/pixelflow   # skip the launcher
 ```
 
-**Option B — GitHub Releases:** download
-`pixelflow-beta1.7-1-x86_64.pkg.tar.zst` from the
-[Releases](https://github.com/amel111/pixelflow/releases) page, then:
+Rebuild after changes: `cargo build --release`
+
+## Install (Arch Linux, pacman)
+
+Prebuilt public download (no source code):
+<https://github.com/amel111/pixelflow> — download the `.pkg.tar.zst` from
+[Releases](https://github.com/amel111/pixelflow/releases), then
+`sudo pacman -U pixelflow-beta1.7-1-x86_64.pkg.tar.zst`.
+
+Build from this private source repository:
+
+The repository ships an Arch package (binary + `pixelflow-mcp` + `.desktop`
+entry + icon in all standard hicolor sizes). Build it and install with pacman:
 
 ```sh
-sudo pacman -U ~/Downloads/pixelflow-beta1.7-1-x86_64.pkg.tar.zst
+cd ~/Projects/pixelflow
+./packaging/build.sh
+sudo pacman -U dist/pixelflow-beta1.7-1-x86_64.pkg.tar.zst
 ```
 
-Requirements: Arch Linux `x86_64` with a Wayland or X11 desktop. Dependencies
-(`glibc`, `gcc-libs`, `libx11`, `libxcursor`, `libxi`, `libxrandr`,
-`libxkbcommon`, `wayland`, `libglvnd`, `mesa`) are pulled in by pacman.
+After installing, **PIXELFLOW** appears in the application menu with its icon
+(3×3 pixel mark on true black) and can be started from a terminal with
+`pixelflow`. The app window also sets the same icon in the taskbar/titlebar.
+Desktop file: `assets/pixelflow.desktop`; icon source:
+`assets/icon.svg`, rendered to PNGs under `assets/icons/hicolor/`.
+Re-run `./packaging/build.sh` after code changes to rebuild the package.
+Source build: `packaging/PKGBUILD` (uses Cargo, `--offline` with the local
+crate cache).
 
-After install, **PIXELFLOW** appears in your application menu with its icon,
-or launch it from a terminal:
+## Launcher (home screen)
 
-```sh
-pixelflow                  # opens the launcher (recent vaults / new vault)
-pixelflow ~/SomeFolder     # opens that vault directly
-```
+Starting PIXELFLOW without a folder argument shows the launcher: a quiet, true
+black home screen with the pixel logo, a filterable list of recent vaults (up
+to five, stored in `vaults.json` beside the settings file), quick actions and a
+detail card for the selected vault with note/folder counts, last opened and
+modified age.
 
-The launcher lists up to five recent vaults (filter, open, remove), can create
-a new vault or a sample vault, and prompts to create `~/PixelflowVault` on
-first run. Your notes are plain `.md` files in that folder — nothing is stored
-anywhere else, no cloud, no account.
+- **Keyboard**: `↑`/`↓` select, `Enter` open, `N` new vault, `O` open vault,
+  `S` create sample vault, `Delete` remove the selected recent, `/` focus the
+  filter, `Ctrl+,` settings, `Ctrl+Q` quit. `Esc` clears the filter.
+- **Actions**: `NEW VAULT...` asks for a name (default
+  `~/PixelflowVaults/<name>`) and creates the folder with starter notes;
+  `OPEN VAULT...` accepts any existing folder; `CREATE SAMPLE VAULT` builds a
+  small demo vault (`~/PixelflowVaults/Pixelflow Sample`) with data, links and
+  ledgers. Drag & drop a folder onto the window to add and open it.
+- **Recents**: click a row to select, double-click or `Enter` to open, `×` or
+  `Delete` removes it from recents (the folder on disk is untouched). Missing
+  folders are shown but need removing before opening.
+- **First run**: with no vault yet, a prompt offers to create
+  `~/PixelflowVault` (or pick another folder, or create the sample vault).
+- The launcher is on by default (`SHOW LAUNCHER ON STARTUP` in settings);
+  `PIXELFLOW_LAUNCHER=1` / `0` overrides it for one run. A folder argument on
+  the command line always opens that vault directly. The `FILES` menu has
+  `◂ LAUNCHER / CHANGE VAULT` to return to the home screen or switch vaults;
+  the control socket and MCP server stay alive while the launcher is showing
+  (`status` reports `"mode":"launcher"`, `open_vault` enters a vault).
 
-## Usage
+## What it does
 
-- **Open notes**: click a note row in the sidebar or a node on the graph.
-  The editor opens as a right-hand overlay and saves on every keystroke.
-- **Wiki links**: write `[[Other Note]]` in a note to link it. `·` chips are
-  existing notes; `+` chips are missing notes — click one to create the file.
-  `IN` lists backlinks.
-- **Move around the graph**: drag to pan, scroll or pinch to zoom, hover a
-  node for its data tags, click a hollow square to create a missing note.
-- **File manager**: the `FILES` sidebar is a full vault tree (see below).
-- **Live data**: add a fenced ` ```data ` block to any note and values appear
-  in the editor readout, on graph nodes and in the bottom DATA FEED strip.
-- **Transfers**: click the `→` chip next to any data cell, then click a
-  destination node, feed row or sidebar row. The destination receives a live
-  `key = [[Source]]/source_key` path; choose rounding (`RAW` or 0–10 decimals).
-- **Settings**: click `SET` or press `Ctrl+,` for the settings sidebar: motion,
-  canvas, layout (including group title size), blocks (style, size, colour),
-  data style/palette, startup and about.
+- **Vault**: plain `.md` files in a folder. First run seeds `~/PixelflowVault`
+  with linked notes, including demo data notes (`Market Feed`, `Portfolio`,
+  `Coffee Ledger`). Nothing is stored anywhere else.
+- **Graph**: square nodes sized by link count; hollow squares are missing notes
+  (click one to create the file). Links are thin lanes; orange packets ride each
+  link from a note to what it references. Notes are grouped into topic groups
+  and arranged with footprint-aware, collision-free layouts (see **Grouping &
+  layouts** below).
+- **Editor**: opens as a right-hand overlay. Click any note in the sidebar or
+  graph to open it. Saves on every keystroke; `[[Wiki Links]]` are re-parsed
+  after you pause typing. `·` chips exist, `+` chips are missing notes you can
+  click to create. `IN` lists backlinks.
+- **Files (file manager)**: the sidebar is a full folder tree for the vault
+  (see below): folders and notes, create/rename/delete/move/duplicate, inline
+  prompts, drag-and-drop, search across titles and folders, and metadata for
+  the open note.
+- **Search** (`Ctrl+F`): filters the sidebar by note title or folder path and
+  shows each match's folder. Typing a folder name lists the notes inside it.
+- **Live data & transfers**: any note can carry a fenced ` ```data ` block of
+  `key = expr` cells (numbers or text). A cell can pull another note's value
+  along a path: `btc_usd = [[Market Feed]]/btc_usd`. When a value changes, the
+  dependent note recomputes, the data lane flashes and packets flow from the
+  source note back to the note that reads it. Values can also actually move:
+  `send(...)` / `receive(...)` debit the source balance and credit the target.
 
-### Controls
+## Live data & transfers
 
-| Input | Action |
-| --- | --- |
-| drag | pan graph |
-| scroll / pinch | zoom around pointer |
-| click node / note row | open note (or finish a `[→]` transfer) |
-| click folder row | select it; click again to collapse / expand |
-| right-click note / folder | file-manager context menu |
-| drag note row → folder | move the note into that folder |
-| `Enter` / `Esc` in a sidebar prompt | confirm / cancel the prompt |
-| click hollow node or `+` chip | create that note |
-| click `→` chip | pick up a value to transfer |
-| `F` | fit graph to view |
-| `D` (not typing) | show / hide DATA FEED strip |
-| `Space` (not typing) | pause / resume flow |
-| `Ctrl+N` | new note in the selected folder |
-| `F2` | rename the open note |
-| `Ctrl+,` | open settings sidebar |
-| `Ctrl+F` | focus search |
-| `Esc` | cancel transfer / close editor / clear search |
-| `Ctrl+S` | flush pending link refresh (files already autosave) |
-
-## Features
-
-### Launcher
-
-- Opening PIXELFLOW without a folder shows the home screen: logo, filterable
-  recent vaults, `NEW VAULT...`, `OPEN VAULT...`, `CREATE SAMPLE VAULT`, a
-  detail card and a live pixel graph. Drag a folder onto the window to open it.
-- Keys: `↑`/`↓` select, `Enter` open, `N` new, `O` open, `S` sample, `Delete`
-  remove a recent, `/` filter, `Ctrl+,` settings, `Ctrl+Q` quit.
-- `FILES` menu gains `◂ LAUNCHER / CHANGE VAULT`; `SHOW LAUNCHER ON STARTUP`
-  is on by default and `PIXELFLOW_LAUNCHER=0` skips it. A folder argument on
-  the command line always opens that vault directly.
-
-### Vault & graph
-
-- Plain `.md` folder vault; first run seeds `~/PixelflowVault` with linked
-  notes and demo data notes (`Market Feed`, `Portfolio`, `Coffee Ledger`).
-- Square nodes sized by link count; hollow squares are missing notes.
-- Thin link lanes carry orange packets from a note to what it references.
-- **Grouping**: notes are clustered into topic groups (`SMART` hybrid: folders
-  seed groups, auto Louvain for unfiled root notes; `FOLDERS`; `AUTO`), with a
-  collapsible bottom-left colour legend (click a row to hide/show a group),
-  hover highlighting and clickable group headers that frame the group.
-- Search (`Ctrl+F`) filters by note title **or folder path** and shows each
-  match's folder.
-
-### File manager
-
-The `FILES` sidebar is a folder tree for the vault:
-
-- Click the `FILES` header (`▾`) to open the **vault menu**: current vault
-  name and path, `NEW VAULT...` (name + folder, default
-  `~/PixelflowVaults/<name>`; creates the folder and starter notes),
-  `OPEN VAULT...`, `RECENT VAULTS` (last five, current marked `●`; stored in
-  `vaults.json` beside the settings file), `REVEAL FOLDER` and `RESCAN VAULT`.
-  Outside click or `Esc` closes it. Switching vault resets the editor, search,
-  transfer, data history and camera; the last vault reopens on next launch.
-- `VAULT` root, nested folders first (with note counts for each folder and its
-  subfolders), then notes at each level. Click a folder to select it; click
-  again (or its chevron) to collapse / expand.
-- `NOTE+` creates `Untitled N.md` in the selected folder and opens it; `DIR+`
-  creates a folder through an inline prompt.
-- Inline prompts for new folder, rename note, rename folder and delete
-  confirmation (`Enter` commits, `Esc` cancels); errors stay visible and change
-  nothing.
-- Right-click a note: `OPEN`, `RENAME…` (`F2`), `DUPLICATE`, `MOVE TO…`,
-  `COPY PATH`, `DELETE -> .TRASH…`, with path / words / bytes / age info.
-- Right-click a folder (including `VAULT`): `NEW NOTE HERE`, `NEW FOLDER…`,
-  `COLLAPSE` / `EXPAND`, `RENAME…`, `DELETE -> .TRASH…`.
-- Drag a note row onto a folder row to move it.
-- Deleted notes and folders go to `<vault>/.trash/` with a timestamp prefix —
-  nothing is erased permanently.
-- Renaming a note rewrites inbound `[[Old Title]]` links (including `|alias`
-  and `#anchor`); renaming a folder moves the directory and updates the open
-  note path.
-- Status line above the footer shows the open note (`path · words · bytes ·
-  age`) or the selected folder summary.
-
-### Live data & transfers
-
-Put a data block in any note:
+Put this in any note:
 
 ````markdown
 ```data
@@ -159,32 +114,297 @@ usd = round(price * qty)
 ```
 ````
 
-- Each line is `key = expr`. Values are numbers or `"text"`. Keys are
-  `[A-Za-z_][A-Za-z0-9_.]*`.
-- Pull another note's value with a live path:
-  `btc_usd = [[Market Feed]]/btc_usd`. When the source changes, the dependent
-  note recomputes and packets flow from the source note back to the reader.
-- Supported: `+ - * / %`, unary `-`, parentheses, `_` digit separators,
-  scientific notation, string `+` concatenation, `abs`, `floor`, `ceil`,
-  `sqrt`, `round(x [, digits])`, `min`, `max`, `sum`, `len`, and
-  `sum_keys("prefix")` (sums every cell in the same note whose key starts with
-  the prefix). Errors (divide-by-zero, bad syntax, missing notes/keys, cycles)
-  show as `ERR: ...` instead of crashing.
-- Editor shows a **DATA** readout with `← Note/key` paths for remote cells;
-  graph nodes show up to two `key value` tags; the bottom **DATA FEED** strip
-  lists every live cell and is clickable.
-- **Transfer precision**: the `[→]` banner has `ROUND [RAW] [−] n [+]` to choose
-  how many decimal places the destination keeps (0–10), writing
-  `round([[Source]]/key, N)` or a plain path.
-- **Data styles**: `STACK` (default), `PLANET`, `GAUGE`, `WAVE`, `TICKER`,
-  `CARDS`, and `CLUSTER` (sections `IN` / `OUT` / `DERIVED` / `LINKED` /
-  `VALUES` with dependency dots and elbow connectors). Data palettes: `LAVA`,
-  `OCEAN`, `MONO`, `ROSE`, `AURORA`.
+Each line is `key = expr`. Keys are `[A-Za-z_][A-Za-z0-9_.]*`. Values are
+numbers or `"text"`. Cross-note path: `[[Note]]/key` (an alias `|...` or
+heading `#...` after the note is ignored). Local keys in the same block can be
+referenced by name.
 
-### Money & ledger
+Supported: `+ - * / %` (and unary `-`), parentheses, `_` digit separators,
+`scientific` notation, string `+` concatenation when either side is text,
+functions `abs(x)`, `floor(x)`, `ceil(x)`, `sqrt(x)`, `round(x [, digits])`,
+`min(...)`, `max(...)`, `sum(...)` (1–16 args), `len(x)`, and
+`sum_keys("prefix")` (adds every cell in the same note whose key starts with
+the prefix, e.g. `total_in = sum_keys("in_")`). Divide-by-zero, bad syntax,
+missing notes/keys and cycles show up as `ERR: ...` instead of crashing.
 
-The vault ships with **Cash Ledger** (plus **Portfolio** and **Coffee Ledger**)
-keeping incoming and outgoing funds as ordinary data cells:
+### Sending and receiving values (money semantics)
+
+A plain `key = [[Note]]/other_key` path is a **passive live read**: it mirrors
+the source without changing it. To actually **move** value, use one of the two
+movement calls, so the source balance goes down and the destination goes up:
+
+```data
+# in the source note (BRIMO): debits saldo, credits Jatah/makan
+send_1 = send(saldo, 120000, [[Jatah]]/makan)
+
+# in the destination note (Belanja): pulls from BRIMO, debiting its saldo
+belanja_1 = receive([[BRIMO]]/saldo, 20000)
+```
+
+- `send(source_cell, amount, [[Target]]/target_key)` is written in the note
+  that owns the transaction; it subtracts `amount` from `source_cell` and adds
+  it to the existing numeric `target_key` (the destination cell accumulates
+  multiple sends).
+- `receive([[Source]]/source_key, amount)` is written in the destination cell
+  itself; that cell evaluates to `amount`, and `source_key` is debited by the
+  same amount. Replacing the cell changes the movement; remove it to stop the
+  debit.
+- Amounts must be positive finite numbers. A malformed movement reports `ERR`
+  on its own cell without changing the source balance. Plain `[[Note]]/key`
+  reads see the source's settled balance after movements, so summaries stay
+  truthful. The finance example: `BRIMO` holds `saldo = 300000`; after
+  `Belanja` receives `65000`, `[[BRIMO]]/saldo` reads `235000`.
+
+In the app:
+
+- Editor shows a **DATA** readout above the note body, with `← Note/key` paths
+  for remote cells and orange errors.
+- Graph nodes with data always show their name plus up to two `key value`
+  tags (four when focused); changed values flash hot with a small border.
+- Press `D` to toggle the bottom **DATA FEED** strip (shows on startup when the
+  vault has data; `PIXELFLOW_FEED=0` hides it, `PIXELFLOW_FEED=1` forces it).
+  Click a row to open its note. Values flash orange when they change.
+- Data lanes are brighter orange and send packets from the referenced note
+  *toward* the note that reads them.
+- **[→] click-to-transfer**: every cell in the editor DATA readout (and the tag
+  on a hovered/focused graph node) has a small `→` chip. Click it, then click a
+  destination node (a hollow node creates that note), DATA FEED row, or sidebar
+  row. The banner offers `LINK` / `SEND` / `RECV`:
+  - `LINK` (default) writes a passive live path `key = [[Source Note]]/source_key`
+    (if the key is already used there it becomes `key_2`, `key_3`, …) so the
+    destination mirrors the source without debiting it.
+  - `SEND` moves value: type an `AMOUNT`, click the destination note, then pick
+    the destination variable that receives the value — click one of its numeric
+    variable chips in the banner, click a value chip in its editor DATA readout,
+    click its DATA FEED row, or type a new/existing variable name and press
+    Enter / `SEND →`. A missing variable is created as `0` first, then a
+    `send_N = send(source_key, amount, [[Target]]/target_key)` line is added to
+    the source. The source is debited and the destination variable is credited.
+  - `RECV` writes `receive([[Source]]/source_key, amount)` into a new cell in the
+    destination, debiting the source by the typed amount.
+  A toast confirms, and `Esc` cancels. Transferring a note onto itself is refused.
+- **Transfer precision**: for numbers the transfer banner has a second row
+  `ROUND [RAW] [−] n [+]` to choose how many decimal places the destination
+  keeps (0–10; `RAW` keeps the exact value). `+` starts at 2 decimals, `RAW`
+  writes a plain path, and `2` writes `round([[Source]]/key, 2)`.
+
+## File manager
+
+The sidebar (`FILES`, 284 px) is a folder tree for your vault:
+
+- **FILES menu**: click the `FILES` header (it highlights and shows `▾`) to open
+  the vault menu: current vault name and path, `NEW VAULT...` (name + folder,
+  defaults to `~/PixelflowVaults/<name>`; creates the folder and starter notes),
+  `OPEN VAULT...` (existing folder path), `RECENT VAULTS` (up to five, current
+  marked `●`, stored in `vaults.json` beside the settings file), `REVEAL FOLDER`
+  (opens the vault folder in the file manager) and `RESCAN VAULT`. Outside click
+  or `Esc` closes it. Switching vault resets the editor, search, transfer, data
+  history and camera, and the last vault reopens on next launch when no folder
+  argument is given. `NOTE+` and `DIR+` still work as before.
+- **Tree**: `VAULT` is the root row, then folders first (nested, with a note
+  count for each folder and its subfolders) followed by notes at each level.
+  Click a folder to select it; click it again (or its chevron) to collapse /
+  expand. Collapsed folders hide their children but keep their counts.
+- **Header chips**: `NOTE+` creates `Untitled N.md` immediately inside the
+  selected folder and opens it; `DIR+` opens the inline prompt to create a
+  folder there (click again or `Esc` to cancel).
+- **Inline prompts** (appear under the search field): new folder, rename note
+  or folder, and delete confirmation. `Enter` or the button commits, `Esc` or
+  `CANCEL` closes. A failure (empty name, duplicate note title, unsafe folder
+  name, missing item) keeps the prompt open with the reason and changes
+  nothing.
+- **Note menu** (right-click a note): `OPEN`, `RENAME…` (`F2` renames the open
+  note), `DUPLICATE` (creates `<title> copy`, then `copy 2`, … in the same
+  folder), `MOVE TO…` (root or any folder), `COPY PATH`, `DELETE -> .TRASH…`.
+  The menu header shows the note's vault-relative path, word count, bytes and
+  last-modified age.
+- **Folder menu** (right-click a folder, including `VAULT`): `NEW NOTE HERE`,
+  `NEW FOLDER…`, `COLLAPSE`/`EXPAND`, and for non-root folders `RENAME…` and
+  `DELETE -> .TRASH…`.
+- **Drag & drop**: drag a note row onto any folder row to move the file (the
+  target highlights while hovering). Moving into its current folder is a no-op.
+- **Delete safely**: deleted notes and folders go to `<vault>/.trash/` with a
+  timestamp prefix; nothing is erased permanently. Deleting a folder with the
+  open note inside also closes the editor.
+- **Renames stay linked**: renaming a note rewrites every inbound
+  `[[Old Title]]` link (including `|alias` and `#anchor` suffixes) to the new
+  title and keeps the file in its folder. Folder renames move the directory,
+  update the open note path, and keep selection/collapse state consistent.
+- **Status line** (above the footer): shows the open note as
+  `path · words · bytes · age`, or the selected folder summary
+  (`folder/ · N notes · M folders`). A toast confirms each change.
+- Folder and note names are sanitized: path separators, `..`, hidden segments
+  and characters invalid in filenames are rejected, and note titles stay
+  globally unique.
+
+## Settings & data styles
+
+Click the `SET` chip in the sidebar (or press `Ctrl+,`) to open the settings
+sidebar. It docks to the right edge as a full-height sheet with a vertical
+category rail (`MOTION`, `CANVAS`, `LAYOUT`, `BLOCKS`, `DATA`, `VAULT`), a
+scrollable content pane and a footer showing where settings are saved. `Esc`,
+`× CLOSE`, `DONE` or a click on the dim backdrop closes it, and canvas/editor
+shortcuts stay quiet while it is open. Every change applies instantly and is
+saved to `~/.config/pixelflow/settings.json` (override the file with
+`PIXELFLOW_SETTINGS=/path/to/settings.json`).
+
+- **MOTION** — pause/resume flow, motion speed (`0.25×`, `0.5×`, `1×`, `2×`),
+  packets on links.
+- **CANVAS** — grid dots, bottom-right key hints, editor overlay width
+  (32–52% of the window, clamped 380–640 px).
+- **LAYOUT** — how note blocks are arranged on the canvas (`RING` default,
+  `GROUPS`, `MIND MAP`, `FLOWCHART`), grouping toggle (`SHOW GROUPS`) with
+  `GROUP MODE` chips (`SMART` default / `FOLDERS` / `AUTO`), and **group title
+  size** (0.5–1.8×, default **0.78** so group headers are quieter than before;
+  it scales the header name and count lettering).
+- **BLOCKS** — how note blocks are drawn on the graph canvas (`PIXEL` default
+  = plain square blocks, `RING`, `ORB`, `SPIRAL`, `CLOUD`, `STAR` = data-driven
+  particle shapes) with a live `NOTE / LINKED / HUB` preview, **block size**
+  (0.6–1.8×), **block color** (preset swatches `BONE` default `#e6e2d9`,
+  `WHITE`, `LAVA`, `AMBER`, `ROSE`, `MINT`, `OCEAN`, `VIOLET`, `PINK` plus a
+  full colour picker and `RESET COLOR`; applies to `PIXEL` square blocks), the
+  block particle palette (`LAVA`, `ROSE`, `OCEAN`, `AURORA`, `MONO`), and
+  **path size** (0.5–2.0×) for links, tethers, packets and arrows.
+- **DATA** — auto-open the bottom DATA FEED strip, default rounding for
+  numeric `[→]` transfers (`RAW` = exact path, or 0–10 decimals), the
+  **data style** with a live preview, and the **data palette** used by
+  particle blocks, `CLUSTER` group ticks/dots/lines and data visuals.
+- **VAULT & ABOUT** — `RESCAN VAULT`, `FIT GRAPH`, `RESET DEFAULTS`, the
+  `SHOW LAUNCHER ON STARTUP` toggle (default on), vault path, settings path,
+  version and shortcut list.
+
+Defaults keep the original look, except group header titles now start at 0.78×
+(smaller than beta1.6): flow running, speed `1×`, packets/grid/hints on, 42%
+editor, auto-feed on, `RAW` transfers, `STACK` style, `PIXEL` blocks in bone
+`#e6e2d9` on a `RING` layout, `SMART` grouping, 1× block/path size, launcher on.
+Legacy settings files that still contain `ambient_particles` load fine; that
+key is ignored, and older files without `title_size` / `block_color` /
+`show_launcher` pick up the new defaults.
+
+### Data styles
+
+Pick how live values are drawn in the editor **DATA** readout and the bottom
+**DATA FEED** strip (graph node tags stay compact). Every style keeps the
+`[→]` transfer chip, remote `← Note/key` paths, errors, `+N MORE`, clickable
+feed rows and transfer precision controls.
+
+| Style | Look |
+| --- | --- |
+| `STACK` | the original quiet rows (default) |
+| `PLANET` | animated square orb with a rotating tilted ring, an orbiting moon when the value is linked from another note, a ripple/flare on change, and a broken red ring on error |
+| `GAUGE` | bar scaled to the largest absolute value in the same note; text cells get a quiet outlined `TEXT` tag |
+| `WAVE` | rolling sparkline from the last 24 distinct numeric values of that cell |
+| `TICKER` | LED strip with a sweeping scan line, digits sliding in on change, and a moving `←` marker for linked values in the feed |
+| `CARDS` | two-column tile grid with big value, corner brackets and border glow on change |
+| `CLUSTER` | neat labeled sections (`IN`, `OUT`, `DERIVED`, `LINKED`, `VALUES`) with glowing group dots and thin elbow connectors tracing same-note dependencies; hub cells that join several inputs/dependents get a larger dot and brighter key |
+
+`CLUSTER` reads the data block as a small dependency graph: cells starting
+with `in_`/`income` or `out_`/`expense` form the `IN`/`OUT` sections, any
+cell that reads another same-note cell (directly or through
+`sum_keys("...")`) is `DERIVED`, cells pulling from another note
+(`[[Note]]/key`) are `LINKED`, and plain constants are `VALUES`. Only the
+first 8 cells are shown in section order, followed by `+N MORE`. The DATA
+FEED strip uses the same dots and hubs without the connectors.
+
+**Data palette** (`LAVA` default, `OCEAN`, `MONO`, `ROSE`, `AURORA`) only
+recolors the `CLUSTER` group ticks, dots and dependency lines; the rest of the
+app keeps its orange/bone theme.
+
+### Graph layout & block styles
+
+`LAYOUT` picks how note blocks are arranged on the canvas, and the camera fits
+the arrangement into the canvas area above the DATA FEED strip:
+
+| Layout | Look |
+| --- | --- |
+| `RING` (default) | all blocks sit on **one neat, tight ring**: the
+blocks themselves (not a drawn ring around a node) sit on a circle, spaced
+proportionally to their width with a small gap, ordered so linked notes are
+near each other. The radius grows just enough that no two blocks overlap, and
+the simulation stays cold so the ring never drifts. With the DATA FEED strip
+open the ring is centred above the strip. Labels stay quiet at normal zoom
+(hover / selected notes show full labels and value tags; hubs show their
+title) so tags never pile up on the ring. Group colours still tint edges and
+member corner marks. |
+| `GROUPS` | **square mapping**: groups are cells in a balanced outer grid,
+each with a coloured header (chip, name, count) above it. Inside a cell the hub
+sits in the centre and members fill concentric square slots ordered by degree.
+Faint tethers run from the hub to members alongside the real wiki links. |
+| `MIND MAP` | **flower mind map**: each group is a flower — the hub sits in the
+middle, its link tree fans out around it in a neat spiral, and a header chip
+sits above the hub. Flowers ring the central root card on an ellipse that grows
+until nothing collides. Plain wiki links stay quiet; only the tree edges from
+the hub are drawn, with small arrowheads. Without groups it falls back to a
+radial mind map. |
+| `FLOWCHART` | **trunk flow**: the root card sits on top with a central trunk
+dropping down through the groups. Groups become vertical columns left and right
+of the trunk (up to three columns in one row, more wrap into two balanced rows),
+each with a header chip, the hub at the top and its link tree stacked below as
+a compact grid. Tree links are routed as orthogonal buses along the trunk with
+small arrowheads. |
+
+`BLOCKS` picks how each note block is drawn. `PIXEL` is the default square
+block. `RING`, `ORB`, `SPIRAL`, `CLOUD` and `STAR` are crisp square-particle
+shapes on the black canvas with no glow or haze. **Every particle is a real
+datum of that note** — nothing decorative:
+
+- one particle per link, grouped around the connected note (data lanes in the
+  bright core colour, plain links in the body colour);
+- one particle per DATA cell (error cells blink in the signal colour, freshly
+  changed cells flare hot);
+- one hub particle when the note or one of its data keys joins several
+  inputs/dependents;
+- one core particle for the note itself, and an eight-slot empty ring when the
+  note has no DATA block yet.
+
+Arriving packets only flare (heat) the same particles; they never add or
+remove any. The shape rotates deterministically per node.
+
+`BLOCK SIZE` and `PATH SIZE` in settings scale every note block (and its
+layout footprint) and every link lane, tether, packet, arrow and dashed frame
+independently, from 0.6–1.8× and 0.5–2.0×.
+
+### Grouping & layouts
+
+Notes are clustered into topic groups before layout:
+
+- **`SMART`** (default) — top-level folders seed groups; root notes whose links
+  mostly (> 50%) point into one folder join that folder group; the remaining
+  root notes are clustered with deterministic Louvain community detection
+  (small clusters merge into their strongest neighbour, leftovers become one
+  `Unfiled` group). A vault with no folders (like the default one) gets useful
+  automatic topic groups immediately. If a vault has a single top-level folder
+  holding ≥ 80% of notes and it has subfolders, its children are used as the
+  groups instead of one giant parent group.
+- **`FOLDERS`** — grouping strictly follows folders; all root notes go into
+  `Unfiled`.
+- **`AUTO`** — ignore folders and run Louvain over the whole vault.
+
+Group name = folder name or hub note title; hub = highest-degree member;
+colours are stable per group key and used as accents only (header chip/label,
+corner tags, edge tint), keeping the true black canvas. Small auto clusters
+below `max(4, ceil(n × 2.5%))` merge into the neighbouring group they share the
+most links with; two sizeable clusters stay separate unless merged.
+
+On the canvas:
+
+- **Legend** (bottom-left, collapsible): colour chip, group name, note count
+  and source (`FOLDER`/`AUTO`). Click a row to hide/show that group; hidden
+  groups keep their layout slots (no reflow). `+N MORE` expands the rest.
+- **Hover** a block to highlight its group and linked neighbours and dim the
+  rest. Click a group header to frame that group.
+- **Layouts** are footprint-aware: block square + title label + data tags +
+  clearance, with a deterministic overlap resolver and fit bounds that include
+  labels, tags, headers, the root label and the DATA FEED safe band. Switching
+  layouts eases node positions over ~450 ms (smoothstep, scaled by motion
+  speed) and refits the camera; large vaults fit down to 0.04× zoom.
+- When a vault has only one group, grouped layouts fall back to a balanced
+  ungrouped arrangement.
+
+## Money & ledger
+
+The vault ships with **Cash Ledger** (plus **Portfolio** and **Coffee
+Ledger**), keeping incoming and outgoing funds as ordinary data cells:
 
 ````markdown
 ```data
@@ -198,83 +418,232 @@ balance = round(total_in - total_out, 2)
 ```
 ````
 
-- Record income as `in_N`, spending as `out_N`; `total_in`, `total_out` and
-  `balance` update live. Optional descriptions live in `memo_in_N` /
-  `memo_out_N`.
-- Move amounts into other notes with the `[→]` transfer chip and its rounding
-  stepper (or `decimals` in the MCP tools).
+- Record income as a new `in_N` cell and spending as `out_N`; totals and
+  balance update live because `sum_keys` picks up every matching cell. Keep
+  totals named `total_in` / `total_out` so they are not summed themselves.
+- Optional descriptions live in `memo_in_N` / `memo_out_N` text cells.
+- From an agent, the MCP tool `record_funds` adds the next `in_N` / `out_N`
+  cell (amount rounded to `decimals`, default 2), optionally with `memo`, and
+  returns the new `total_in`, `total_out` and `balance`. With no existing note
+  it creates a clean ledger (zero balance) titled `title` (default
+  `Cash Ledger`).
+- To move money values into other notes with rounding intact, use the `[→]`
+  transfer banner's `ROUND` stepper (or `record_funds` / `decimals` in MCP).
+- To **debit and credit** between ordinary data cells, pick `SEND` / `RECV` in
+  the `[→]` transfer banner, write `send(...)` / `receive(...)`, or call
+  `transfer_data` with `mode: "send"` / `"receive"` (below).
 
-### Graph layouts & block styles
+### Moving money — step by step
 
-- **Layouts**: `RING` (default, one tight ring of blocks), `GROUPS` (square
-  mapping: group cells with hub in the centre), `MIND MAP` (flower mind map:
-  each group is a flower with its hub in the middle, link tree fanned around
-  it and a header chip above, all ringed around the central root card), and
-  `FLOWCHART` (trunk flow: root card on top, a central trunk drops through
-  group columns left and right — up to three per row, more wrap into two
-  balanced rows — hub at the top of each column with its tree stacked below
-  and orthogonal buses). All are footprint-aware and collision-free, fit
-  labels/tags/headers and ease between views over ~450 ms.
-- **Block & path size**: sliders in settings scale blocks/footprints
-  (0.6–1.8×) and links/tethers/packets/arrows (0.5–2.0×).
-- **Block styles**: `PIXEL` (default square blocks), `RING`, `ORB`, `SPIRAL`,
-  `CLOUD`, `STAR` — crisp square-particle shapes where every particle is a
-  real datum of that note (links, data cells, hubs, core). Block palettes:
-  `LAVA`, `ROSE`, `OCEAN`, `AURORA`, `MONO`.
+1. **Record income or spending.** Open `Cash Ledger` and edit its ` ```data `
+   block: add `in_3 = 250000` for money coming in, or `out_3 = 45000` for money
+   going out. `total_in`, `total_out` and `balance` recalculate automatically.
+   From an agent, call `record_funds` with `direction` (`in`/`out`), `amount`,
+   and optional `title`, `decimals` (default 2), `memo`.
+2. **Move money between wallets / ledgers.** From an agent, call `move_funds`
+   with `from_title` (default `Cash Ledger`), `to_title` (created from the
+   ledger template if missing), `amount`, and optional `decimals` (default 2)
+   and `memo`. It records one `out_N` in the source and one `in_N` of the same
+   amount in the destination in one step, and returns both updated balances.
+   Without an agent, do the same by hand: add `out_N = amount` to the source
+   note and `in_N = amount` to the destination note.
+3. **Link another note to an amount (live path).** In the editor DATA readout
+   (or the tag on a graph node) click the `→` chip next to the number, then
+   click the destination node, DATA FEED row, or sidebar note. The banner shows
+   the picked value with `ROUND [RAW] [−] n [+]`; choose how many decimals the
+   destination keeps (0–10, `RAW` = exact), then click the destination. In
+   `LINK` mode the destination gets `key = [[Source]]/source_key` (or
+   `round([[Source]]/source_key, N)`), so it stays live. Pick `SEND` or `RECV`
+   on a numeric cell, type an `AMOUNT`, then click the destination to actually
+   debit the source and credit the destination. In `SEND` the banner then asks
+   which destination variable receives the value: pick one of its numeric
+   variables, click a value in its DATA readout / DATA FEED row, or type a
+   variable name (a new name is created with `0`). `Esc` cancels; a hollow node
+   creates that note.
+4. **Same from an agent.** Call `transfer_data` with `from_title`, `from_key`,
+   `to_title`, and optional `decimals` for a passive live link.
+5. **Move value (debit source, credit destination).** From an agent call
+   `transfer_data` with `mode: "receive"` (or `"send"`), `amount`, and optional
+   `to_key`, `overwrite`, `decimals`. `receive` sets the destination cell to
+   `receive([[Source]]/key, amount)`; `send` adds a `send_N = send(key, amount,
+   [[Target]]/to_key)` transaction line to the source and credits the target
+   (creating the target cell with `0` when missing). In the finance vault,
+   `Belanja` uses `receive` from `BRIMO` so `BRIMO/saldo` drops from `300000`
+   to `235000` after `65000` of spending.
 
-### Settings
+## Controls
 
-`SET` or `Ctrl+,` opens the settings sidebar: a full-height sheet on the right
-with a category rail, scrollable pane and footer. Changes apply instantly and
-save to `~/.config/pixelflow/settings.json`:
+| Input | Action |
+| --- | --- |
+| drag | pan graph |
+| scroll / pinch | zoom around pointer |
+| click node / note row | open note (or finish a `[→]` transfer) |
+| hover node | highlight its group + neighbours, full label and data tags |
+| click group header | frame that group's camera |
+| click legend row | hide / show that group (slots kept) |
+| click folder row | select it; click again to collapse / expand |
+| right-click note / folder | open the file-manager context menu |
+| drag note row → folder | move the note into that folder |
+| `Enter` / `Esc` in a sidebar prompt | confirm / cancel the prompt |
+| click hollow node or `+` chip | create that note (or transfer target) |
+| click `→` chip (DATA readout / node tag) | pick up that value to transfer |
+| `F` | fit graph to view |
+| `D` (not typing) | show / hide DATA FEED strip |
+| `Space` (not typing) | pause / resume flow |
+| `Ctrl+N` | new note in the selected folder |
+| `F2` | rename the open note |
+| `Ctrl+,` | open the settings sidebar |
+| `Ctrl+F` | focus search |
+| `Esc` | cancel transfer / close editor / clear search |
+| `Ctrl+S` | flush pending link refresh (files already autosave) |
 
-- **MOTION** — pause/resume, motion speed, packets.
-- **CANVAS** — grid dots, key hints, editor width (32–52%).
-- **DATA** — auto-open feed, default transfer rounding, data style + preview,
-  data palette.
-- **LAYOUT** — `RING`, `GROUPS`, `MIND MAP`, `FLOWCHART`, `SHOW GROUPS`
-  toggle, `GROUP MODE` (`SMART` / `FOLDERS` / `AUTO`), and group title size
-  (0.5–1.8×, default 0.78).
-- **BLOCKS** — block style + live preview, block size, block colour (presets +
-  picker; default bone `#e6e2d9`), path size and particle palette.
-- **VAULT & ABOUT** — rescan vault, fit graph, reset defaults, vault path,
-  settings path, version and shortcuts.
+## Code map
 
-### MCP server (AI agents)
+- `src/main.rs` — entry point, window setup, optional vault folder arg
+- `src/theme.rs` — colors (true black, bone, signal orange) and font install
+- `src/vault.rs` — vault scan, wiki-link parser, seed notes, save, folder tree
+  and file-manager operations (create/rename/move/duplicate/trash; inbound
+  link rewrite on rename)
+- `src/data.rs` — ` ```data ` block parser, expression evaluator, Dataset, value edits, transfers (with optional rounding), ledger entries, `note_graph` grouping for CLUSTER
+- `src/groups.rs` — grouping core: folder seeding, hoist, root attachment,
+  deterministic Louvain, small-group merge, hub/name/colour
+- `src/graph.rs` — footprint measurement, four layouts (ring/groups/mind
+  map/flowchart), overlap resolver, bounds, edge packets, data lanes
+- `src/graph_view.rs` — canvas drawing, headers/frames/tethers/buses, legend,
+  hover highlighting, camera, click, HUD
+- `src/app.rs` — launcher home screen, sidebar file manager, editor overlay,
+  shortcuts, transfer banner, screenshot harness, inline `+ VALUE` data prompt,
+  control socket (`status`, `open`, `layout`, `fit`, `shot`, `fm`, `settings`,
+  `feed`, `zoom`, `get_settings`, `set_settings`, `groups`, `focus_group`,
+  `vaults`, `launcher`, `open_vault`, `launcher_action`, `recent_remove`,
+  `vault_menu`, `vault_prompt`)
+- `src/settings.rs` — persisted preferences (`title_size`, `block_color`,
+  `show_launcher`, ...), `DataStyle` enum, JSON load/save
+- `src/datastyle.rs` — PLANET/GAUGE/WAVE/TICKER/CARDS/CLUSTER painters, DATA readout and feed, style preview
+- `assets/fonts/` — Departure Mono (OFL), embedded in the binary
+- `assets/icon.svg`, `assets/icon-256.png`, `assets/icons/hicolor/` — app icon
+  (window icon + desktop launcher)
+- `assets/pixelflow.desktop` — application menu entry
+- `packaging/PKGBUILD`, `packaging/build.sh` — Arch Linux package build
 
-The package also installs `pixelflow-mcp`, an MCP server that reads and writes
-the same vault and can drive the running app. Point any MCP client at
-`/usr/bin/pixelflow-mcp` (optionally `PIXELFLOW_VAULT=/path/to/vault`).
+## MCP server
+
+`pixelflow-mcp` lets any MCP client (OpenCode, Claude Code, Cursor…) read and
+write the same vault and drive the running app.
+
+```sh
+./target/release/pixelflow-mcp                     # uses PIXELFLOW_VAULT or ~/PixelflowVault
+./target/release/pixelflow-mcp --vault ~/SomeDir
+```
 
 Tools: `list_notes`, `read_note`, `search_notes`, `get_backlinks`, `get_graph`,
-`get_data`, `set_data`, `transfer_data`, `record_funds`, `move_funds`,
-`create_note`, `append_note`, `update_note`, `delete_note` (moves to `.trash/`,
-needs `confirm:true`), `list_folders`, `create_folder`, `rename_folder`,
-`delete_folder` (needs `confirm:true`), `rename_note`, `move_note`,
-`duplicate_note`, `add_value` (make a new value; also a `+ VALUE` chip in the
-app's DATA readout), `rename_data`, `delete_data`, `remove_transfer`,
-`get_settings`, `update_settings`, `open_settings`, `fit_graph`, `set_zoom`,
-`set_data_feed`, `screenshot`, `open_note`, `set_flow_paused`, `set_layout`
-(now accepts `groups`), `list_groups`, `focus_group`, `app_status` — 38 tools
-in total.
+`get_data` (all evaluated cells, sources, transfers and errors; optional
+`title`), `set_data` (set `title` + `key` to a number or string, updating or
+adding the line in the data block), `transfer_data` (`from_title`, `from_key`,
+`to_title`, optional `mode`: `link` default, `send`, or `receive`; `amount`,
+`to_key`, `overwrite`, `decimals`: `link` adds a live
+`key = [[from_title]]/from_key` path; `send`/`receive` debit the source cell and
+credit the destination cell; creating the note if missing),
+`record_funds` (`direction`: `in`/`out`, `amount`, optional `title`,
+`decimals`, `memo`: records a ledger entry and returns live totals),
+`move_funds` (`from_title`, `to_title`, `amount`, optional `decimals`, `memo`:
+moves money between two ledgers in one step, creating the destination if
+missing, and returns both balances), `create_note`, `append_note`,
+`update_note`, `delete_note` (moves to `<vault>/.trash/`, needs
+`confirm:true`), `list_folders`, `create_folder` (`name`, optional `parent`),
+`rename_folder` (`folder`, `new_name`), `delete_folder` (`folder`, needs
+`confirm:true`, moves the folder and its notes to `.trash/`), `rename_note`
+(`title`, `new_title`; rewrites inbound `[[links]]`), `move_note` (`title`,
+`folder`), `duplicate_note` (`title`; creates `<title> copy`), `add_value`
+(`title`, `key`, `value` or `expr`; makes a brand-new cell and refuses an
+existing key), `rename_data` (`title`, `key`, `new_key`; refused while other
+cells still read the old key), `delete_data` (`title`, `key`; same dependency
+guard), `remove_transfer` (`title`, `key`; only live `[[Note]]/key` cells),
+`get_settings`, `update_settings` (`settings` patch; rejects unknown keys,
+wrong types and out-of-range values with no partial write; supports
+`block_size`, `path_size`, `title_size`, `block_color` (hex like
+`"#ff8a38"`), `show_groups`, `group_mode`), `open_settings`
+(`open`: bool), `fit_graph`, `set_zoom` (`zoom`: 0.22–3.2 or `action`:
+`in`/`out`/`reset`), `set_data_feed` (`open`: bool, or omit to toggle),
+`screenshot` (`path`: `.png`, optional `frames`: 0–120), `open_note`,
+`set_flow_paused`, `set_layout` (`layout`: `ring`, `groups`, `mindmap` or
+`flowchart`; switches the running app's graph layout, refits the camera and
+saves the choice), `list_groups` (current groups with id, key, name, source,
+folder, colour index, hub title, note count, note titles and hidden flag),
+`focus_group` (`group`: group key, name or id; fits the camera to that group
+in the running app), `app_status`. Folder tools (`create_folder`,
+`rename_folder`, `move_note`, `delete_folder`) update group membership and
+names on the next sync.
+Resources: `pixelflow://graph`, `pixelflow://notes/{title}` (URI-encoded).
+The tool schemas and `get_settings` / `update_settings` document every
+supported setting id and range; the DATA readout in the app also has a
+`+ VALUE` chip that adds a new cell inline.
 
-## Package contents
+The app rescans the vault every ~0.6 s, so notes written by an agent appear
+on the graph without restarting. App control goes through a local Unix socket
+at `$XDG_RUNTIME_DIR/pixelflow.sock` (override with `PIXELFLOW_SOCKET`).
 
-The `.pkg.tar.zst` package installs:
+OpenCode config entry (already added to `~/.config/opencode/opencode.json`):
 
-- `/usr/bin/pixelflow` — the desktop app
-- `/usr/bin/pixelflow-mcp` — MCP server for AI agents
-- `/usr/share/applications/pixelflow.desktop` — application menu entry
-- `/usr/share/icons/hicolor/{16..512}x{16..512}/apps/pixelflow.png` and
-  `scalable/apps/pixelflow.svg` — app icon (3×3 pixel mark on true black)
-- `/usr/share/doc/pixelflow/README.md` — documentation
+```json
+"pixelflow": {
+  "type": "local",
+  "command": ["/home/azz/Projects/pixelflow/target/release/pixelflow-mcp"],
+  "environment": { "PIXELFLOW_VAULT": "/home/azz/PixelflowVault" },
+  "disabled": false
+}
+```
 
-## Version
+## QA hook
 
-**beta1.7** — Arch package version `beta1.7-1` (package filename
-`pixelflow-beta1.7-1-x86_64.pkg.tar.zst`). Launcher home screen, settings
-sidebar, group title size (smaller default 0.78) and block colour.
+`PIXELFLOW_SHOT=/tmp/shot.png PIXELFLOW_SHOT_FRAMES=120 ./target/release/pixelflow`
+renders a few frames, saves a screenshot, and exits. `PIXELFLOW_OPEN="Graph View"`
+pre-opens a note; `PIXELFLOW_FEED=1` opens the DATA FEED strip (0 keeps it
+closed); `PIXELFLOW_TRANSFER="Market Feed/btc_usd"` starts a `[→]` transfer,
+`PIXELFLOW_TRANSFER_DECIMALS=2` pre-sets its rounding, and
+`PIXELFLOW_TRANSFER_TO="Portfolio"` finishes it on that note.
+`PIXELFLOW_LAYOUT=flowchart` (or `ring`, `groups`, `mindmap`) and
+`PIXELFLOW_GROUP_MODE=smart` (or `folders`, `auto`) pick the graph layout and
+group mode,
+`PIXELFLOW_SETTINGS=/tmp/s.json` loads/saves a throwaway settings file,
+`PIXELFLOW_SETTINGS_OPEN=1` opens the settings panel, and
+the control socket accepts `{"cmd":"settings","open":true|false}` to open or
+close it at runtime, and
+`PIXELFLOW_DATA_STYLE=planet` (or `stack`, `gauge`, `wave`, `ticker`,
+`cards`, `cluster`) and `PIXELFLOW_DATA_PALETTE=ocean` (or `lava`, `mono`, `rose`, `aurora`)
+override the data style/palette for that run without saving.
+`PIXELFLOW_BLOCK_STYLE=pixel` (or `ring`, `orb`, `spiral`, `cloud`, `star`)
+and `PIXELFLOW_ZOOM=1.0` override the block style and initial zoom for QA.
+`PIXELFLOW_LAUNCHER=1` / `0` forces the launcher on/off for a run; without it
+the launcher follows `show_launcher` in settings.
 
----
+Other control socket commands: `{"cmd":"feed","open":true|false}` (or omit
+`open` to toggle) for the DATA FEED strip, `{"cmd":"zoom","zoom":1.5}` (clamped
+to 0.04–3.2), `{"cmd":"get_settings"}` to read the live settings and settings
+modal state, and `{"cmd":"set_settings","settings":{...}}` to patch them
+instantly and save to disk. Group commands:
+`{"cmd":"groups"}` returns current groups plus hidden ids,
+`{"cmd":"groups","hide":[...],"show":[...]}` hides/shows group ids or names,
+and `{"cmd":"focus_group","group":"Math"}` frames a group by id, key or name.
 
-PIXELFLOW · local-first · true black · Departure Mono · built for Arch Linux
+Launcher and vault commands: `{"cmd":"vaults"}` lists recent vaults with
+selection/filter state, `{"cmd":"launcher"}` returns to the launcher,
+`{"cmd":"open_vault","path":"..."}` opens a vault, `{"cmd":"launcher_action",
+"action":"open"|"new"|"open_prompt"|"sample"|"first"}` triggers launcher actions
+and `{"cmd":"recent_remove","path":"..."}` removes a recent entry;
+`{"cmd":"vault_menu","open":true}` and `{"cmd":"vault_prompt","kind":...}`
+drive the FILES vault menu/prompt. `{"cmd":"settings","open":true,"tab":
+"layout"}` opens the sidebar on a category (`motion`, `canvas`, `layout`,
+`blocks`, `data`, `vault`).
+
+The control socket also accepts `{"cmd":"fm", ...}` to exercise the file
+manager with the same operations as the UI: `op` =
+`select` (`folder`), `create_folder` (`parent`, `name`), `create_note`
+(`folder`, `title`, optional `content`), `rename_note` (`title`, `new_title`),
+`rename_folder` (`folder`, `new_name`), `move_note` (`title`, `folder`),
+`duplicate_note` (`title`), `delete_note` (`title`), `delete_folder`
+(`folder`), `prompt` (`kind`: `newfolder` / `rename` / `renamefolder` /
+`delete` plus the relevant fields), `submit` (optional `input`),
+`cancel_prompt`, `collapse` (`folder`, `collapsed`: bool), and `search`
+(`query`). Responses are `{"ok":true,...}` or `{"ok":false,"error":"..."}`
+with no partial writes on error.
