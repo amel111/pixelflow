@@ -1,8 +1,8 @@
 # PIXELFLOW
 
-![PIXELFLOW beta1.6](banner.png)
+![PIXELFLOW beta1.7](banner.png)
 
-**beta1.6** · local-first desktop note graph for Linux · Arch Linux package
+**beta1.7** · local-first desktop note graph for Linux · Arch Linux package
 
 A local-first note graph that moves like a training run. Obsidian-style
 markdown vault, wiki links, a full file manager, live data cells, a money
@@ -17,15 +17,15 @@ with Departure Mono.
 **Option A — direct package (from this repository):**
 
 ```sh
-sudo pacman -U pixelflow-beta1.6-2-x86_64.pkg.tar.zst
+sudo pacman -U pixelflow-beta1.7-1-x86_64.pkg.tar.zst
 ```
 
 **Option B — GitHub Releases:** download
-`pixelflow-beta1.6-2-x86_64.pkg.tar.zst` from the
+`pixelflow-beta1.7-1-x86_64.pkg.tar.zst` from the
 [Releases](https://github.com/amel111/pixelflow/releases) page, then:
 
 ```sh
-sudo pacman -U ~/Downloads/pixelflow-beta1.6-2-x86_64.pkg.tar.zst
+sudo pacman -U ~/Downloads/pixelflow-beta1.7-1-x86_64.pkg.tar.zst
 ```
 
 Requirements: Arch Linux `x86_64` with a Wayland or X11 desktop. Dependencies
@@ -36,13 +36,14 @@ After install, **PIXELFLOW** appears in your application menu with its icon,
 or launch it from a terminal:
 
 ```sh
-pixelflow                  # opens ~/PixelflowVault
-pixelflow ~/SomeFolder     # or any folder of .md notes
+pixelflow                  # opens the launcher (recent vaults / new vault)
+pixelflow ~/SomeFolder     # opens that vault directly
 ```
 
-The first run seeds `~/PixelflowVault` with linked demo notes. Your notes are
-plain `.md` files in that folder — nothing is stored anywhere else, no cloud,
-no account.
+The launcher lists up to five recent vaults (filter, open, remove), can create
+a new vault or a sample vault, and prompts to create `~/PixelflowVault` on
+first run. Your notes are plain `.md` files in that folder — nothing is stored
+anywhere else, no cloud, no account.
 
 ## Usage
 
@@ -59,8 +60,9 @@ no account.
 - **Transfers**: click the `→` chip next to any data cell, then click a
   destination node, feed row or sidebar row. The destination receives a live
   `key = [[Source]]/source_key` path; choose rounding (`RAW` or 0–10 decimals).
-- **Settings**: click `SET` or press `Ctrl+,` for motion, canvas, data style,
-  data palette, layout, block style, vault and about.
+- **Settings**: click `SET` or press `Ctrl+,` for the settings sidebar: motion,
+  canvas, layout (including group title size), blocks (style, size, colour),
+  data style/palette, startup and about.
 
 ### Controls
 
@@ -80,12 +82,23 @@ no account.
 | `Space` (not typing) | pause / resume flow |
 | `Ctrl+N` | new note in the selected folder |
 | `F2` | rename the open note |
-| `Ctrl+,` | open settings |
+| `Ctrl+,` | open settings sidebar |
 | `Ctrl+F` | focus search |
 | `Esc` | cancel transfer / close editor / clear search |
 | `Ctrl+S` | flush pending link refresh (files already autosave) |
 
 ## Features
+
+### Launcher
+
+- Opening PIXELFLOW without a folder shows the home screen: logo, filterable
+  recent vaults, `NEW VAULT...`, `OPEN VAULT...`, `CREATE SAMPLE VAULT`, a
+  detail card and a live pixel graph. Drag a folder onto the window to open it.
+- Keys: `↑`/`↓` select, `Enter` open, `N` new, `O` open, `S` sample, `Delete`
+  remove a recent, `/` filter, `Ctrl+,` settings, `Ctrl+Q` quit.
+- `FILES` menu gains `◂ LAUNCHER / CHANGE VAULT`; `SHOW LAUNCHER ON STARTUP`
+  is on by default and `PIXELFLOW_LAUNCHER=0` skips it. A folder argument on
+  the command line always opens that vault directly.
 
 ### Vault & graph
 
@@ -211,7 +224,8 @@ balance = round(total_in - total_out, 2)
 
 ### Settings
 
-`SET` or `Ctrl+,` opens the modal settings panel. Changes apply instantly and
+`SET` or `Ctrl+,` opens the settings sidebar: a full-height sheet on the right
+with a category rail, scrollable pane and footer. Changes apply instantly and
 save to `~/.config/pixelflow/settings.json`:
 
 - **MOTION** — pause/resume, motion speed, packets.
@@ -219,9 +233,10 @@ save to `~/.config/pixelflow/settings.json`:
 - **DATA** — auto-open feed, default transfer rounding, data style + preview,
   data palette.
 - **LAYOUT** — `RING`, `GROUPS`, `MIND MAP`, `FLOWCHART`, `SHOW GROUPS`
-  toggle, `GROUP MODE` (`SMART` / `FOLDERS` / `AUTO`), block size and path size
-  sliders.
-- **BLOCKS** — block style + live preview, block palette.
+  toggle, `GROUP MODE` (`SMART` / `FOLDERS` / `AUTO`), and group title size
+  (0.5–1.8×, default 0.78).
+- **BLOCKS** — block style + live preview, block size, block colour (presets +
+  picker; default bone `#e6e2d9`), path size and particle palette.
 - **VAULT & ABOUT** — rescan vault, fit graph, reset defaults, vault path,
   settings path, version and shortcuts.
 
@@ -256,8 +271,9 @@ The `.pkg.tar.zst` package installs:
 
 ## Version
 
-**beta1.6** — Arch package version `beta1.6-2` (package filename
-`pixelflow-beta1.6-2-x86_64.pkg.tar.zst`).
+**beta1.7** — Arch package version `beta1.7-1` (package filename
+`pixelflow-beta1.7-1-x86_64.pkg.tar.zst`). Launcher home screen, settings
+sidebar, group title size (smaller default 0.78) and block colour.
 
 ---
 
