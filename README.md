@@ -17,15 +17,15 @@ with Departure Mono.
 **Option A — direct package (from this repository):**
 
 ```sh
-sudo pacman -U pixelflow-beta1.6-1-x86_64.pkg.tar.zst
+sudo pacman -U pixelflow-beta1.6-2-x86_64.pkg.tar.zst
 ```
 
 **Option B — GitHub Releases:** download
-`pixelflow-beta1.6-1-x86_64.pkg.tar.zst` from the
+`pixelflow-beta1.6-2-x86_64.pkg.tar.zst` from the
 [Releases](https://github.com/amel111/pixelflow/releases) page, then:
 
 ```sh
-sudo pacman -U ~/Downloads/pixelflow-beta1.6-1-x86_64.pkg.tar.zst
+sudo pacman -U ~/Downloads/pixelflow-beta1.6-2-x86_64.pkg.tar.zst
 ```
 
 Requirements: Arch Linux `x86_64` with a Wayland or X11 desktop. Dependencies
@@ -104,6 +104,13 @@ no account.
 
 The `FILES` sidebar is a folder tree for the vault:
 
+- Click the `FILES` header (`▾`) to open the **vault menu**: current vault
+  name and path, `NEW VAULT...` (name + folder, default
+  `~/PixelflowVaults/<name>`; creates the folder and starter notes),
+  `OPEN VAULT...`, `RECENT VAULTS` (last five, current marked `●`; stored in
+  `vaults.json` beside the settings file), `REVEAL FOLDER` and `RESCAN VAULT`.
+  Outside click or `Esc` closes it. Switching vault resets the editor, search,
+  transfer, data history and camera; the last vault reopens on next launch.
 - `VAULT` root, nested folders first (with note counts for each folder and its
   subfolders), then notes at each level. Click a folder to select it; click
   again (or its chevron) to collapse / expand.
@@ -187,10 +194,14 @@ balance = round(total_in - total_out, 2)
 ### Graph layouts & block styles
 
 - **Layouts**: `RING` (default, one tight ring of blocks), `GROUPS` (square
-  mapping: group cells with hub in the centre), `MIND MAP` (two-sided spine),
-  `FLOWCHART` (grouped columns, orthogonal buses with arrows, dashed group
-  frames). All are footprint-aware and collision-free, fit labels/tags/headers
-  and ease between views over ~450 ms.
+  mapping: group cells with hub in the centre), `MIND MAP` (flower mind map:
+  each group is a flower with its hub in the middle, link tree fanned around
+  it and a header chip above, all ringed around the central root card), and
+  `FLOWCHART` (trunk flow: root card on top, a central trunk drops through
+  group columns left and right — up to three per row, more wrap into two
+  balanced rows — hub at the top of each column with its tree stacked below
+  and orthogonal buses). All are footprint-aware and collision-free, fit
+  labels/tags/headers and ease between views over ~450 ms.
 - **Block & path size**: sliders in settings scale blocks/footprints
   (0.6–1.8×) and links/tethers/packets/arrows (0.5–2.0×).
 - **Block styles**: `PIXEL` (default square blocks), `RING`, `ORB`, `SPIRAL`,
@@ -245,8 +256,8 @@ The `.pkg.tar.zst` package installs:
 
 ## Version
 
-**beta1.6** — Arch package version `beta1.6-1` (package filename
-`pixelflow-beta1.6-1-x86_64.pkg.tar.zst`).
+**beta1.6** — Arch package version `beta1.6-2` (package filename
+`pixelflow-beta1.6-2-x86_64.pkg.tar.zst`).
 
 ---
 
