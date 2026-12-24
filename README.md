@@ -17,15 +17,15 @@ with Departure Mono.
 **Option A — direct package (from this repository):**
 
 ```sh
-sudo pacman -U pixelflow-beta1.5-2-x86_64.pkg.tar.zst
+sudo pacman -U pixelflow-beta1.5-3-x86_64.pkg.tar.zst
 ```
 
 **Option B — GitHub Releases:** download
-`pixelflow-beta1.5-2-x86_64.pkg.tar.zst` from the
+`pixelflow-beta1.5-3-x86_64.pkg.tar.zst` from the
 [Releases](https://github.com/amel111/pixelflow/releases) page, then:
 
 ```sh
-sudo pacman -U ~/Downloads/pixelflow-beta1.5-2-x86_64.pkg.tar.zst
+sudo pacman -U ~/Downloads/pixelflow-beta1.5-3-x86_64.pkg.tar.zst
 ```
 
 Requirements: Arch Linux `x86_64` with a Wayland or X11 desktop. Dependencies
@@ -213,8 +213,13 @@ the same vault and can drive the running app. Point any MCP client at
 Tools: `list_notes`, `read_note`, `search_notes`, `get_backlinks`, `get_graph`,
 `get_data`, `set_data`, `transfer_data`, `record_funds`, `move_funds`,
 `create_note`, `append_note`, `update_note`, `delete_note` (moves to `.trash/`,
-needs `confirm:true`), `open_note`, `set_flow_paused`, `set_layout`,
-`app_status`.
+needs `confirm:true`), `list_folders`, `create_folder`, `rename_folder`,
+`delete_folder` (needs `confirm:true`), `rename_note`, `move_note`,
+`duplicate_note`, `add_value` (make a new value; also a `+ VALUE` chip in the
+app's DATA readout), `rename_data`, `delete_data`, `remove_transfer`,
+`get_settings`, `update_settings`, `open_settings`, `fit_graph`, `set_zoom`,
+`set_data_feed`, `screenshot`, `open_note`, `set_flow_paused`, `set_layout`,
+`app_status` — 35 tools in total.
 
 ## Package contents
 
@@ -229,8 +234,8 @@ The `.pkg.tar.zst` package installs:
 
 ## Version
 
-**beta1.5** — Arch package version `beta1.5-2` (package filename
-`pixelflow-beta1.5-2-x86_64.pkg.tar.zst`).
+**beta1.5** — Arch package version `beta1.5-3` (package filename
+`pixelflow-beta1.5-3-x86_64.pkg.tar.zst`).
 
 ---
 
