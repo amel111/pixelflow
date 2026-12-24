@@ -1,8 +1,8 @@
 # PIXELFLOW
 
-![PIXELFLOW beta1.5](banner.png)
+![PIXELFLOW beta1.6](banner.png)
 
-**beta1.5** · local-first desktop note graph for Linux · Arch Linux package
+**beta1.6** · local-first desktop note graph for Linux · Arch Linux package
 
 A local-first note graph that moves like a training run. Obsidian-style
 markdown vault, wiki links, a full file manager, live data cells, a money
@@ -17,15 +17,15 @@ with Departure Mono.
 **Option A — direct package (from this repository):**
 
 ```sh
-sudo pacman -U pixelflow-beta1.5-3-x86_64.pkg.tar.zst
+sudo pacman -U pixelflow-beta1.6-1-x86_64.pkg.tar.zst
 ```
 
 **Option B — GitHub Releases:** download
-`pixelflow-beta1.5-3-x86_64.pkg.tar.zst` from the
+`pixelflow-beta1.6-1-x86_64.pkg.tar.zst` from the
 [Releases](https://github.com/amel111/pixelflow/releases) page, then:
 
 ```sh
-sudo pacman -U ~/Downloads/pixelflow-beta1.5-3-x86_64.pkg.tar.zst
+sudo pacman -U ~/Downloads/pixelflow-beta1.6-1-x86_64.pkg.tar.zst
 ```
 
 Requirements: Arch Linux `x86_64` with a Wayland or X11 desktop. Dependencies
@@ -92,8 +92,11 @@ no account.
 - Plain `.md` folder vault; first run seeds `~/PixelflowVault` with linked
   notes and demo data notes (`Market Feed`, `Portfolio`, `Coffee Ledger`).
 - Square nodes sized by link count; hollow squares are missing notes.
-- Thin link lanes carry orange packets from a note to what it references;
-  ambient pixels stream in and get absorbed into nodes.
+- Thin link lanes carry orange packets from a note to what it references.
+- **Grouping**: notes are clustered into topic groups (`SMART` hybrid: folders
+  seed groups, auto Louvain for unfiled root notes; `FOLDERS`; `AUTO`), with a
+  collapsible bottom-left colour legend (click a row to hide/show a group),
+  hover highlighting and clickable group headers that frame the group.
 - Search (`Ctrl+F`) filters by note title **or folder path** and shows each
   match's folder.
 
@@ -183,8 +186,13 @@ balance = round(total_in - total_out, 2)
 
 ### Graph layouts & block styles
 
-- **Layouts**: `RING` (default, one tight ring of blocks), `MIND MAP`,
-  `FLOWCHART`.
+- **Layouts**: `RING` (default, one tight ring of blocks), `GROUPS` (square
+  mapping: group cells with hub in the centre), `MIND MAP` (two-sided spine),
+  `FLOWCHART` (grouped columns, orthogonal buses with arrows, dashed group
+  frames). All are footprint-aware and collision-free, fit labels/tags/headers
+  and ease between views over ~450 ms.
+- **Block & path size**: sliders in settings scale blocks/footprints
+  (0.6–1.8×) and links/tethers/packets/arrows (0.5–2.0×).
 - **Block styles**: `PIXEL` (default square blocks), `RING`, `ORB`, `SPIRAL`,
   `CLOUD`, `STAR` — crisp square-particle shapes where every particle is a
   real datum of that note (links, data cells, hubs, core). Block palettes:
@@ -195,11 +203,13 @@ balance = round(total_in - total_out, 2)
 `SET` or `Ctrl+,` opens the modal settings panel. Changes apply instantly and
 save to `~/.config/pixelflow/settings.json`:
 
-- **MOTION** — pause/resume, ambient particles (0–360), motion speed, packets.
+- **MOTION** — pause/resume, motion speed, packets.
 - **CANVAS** — grid dots, key hints, editor width (32–52%).
 - **DATA** — auto-open feed, default transfer rounding, data style + preview,
   data palette.
-- **LAYOUT** — `RING`, `MIND MAP`, `FLOWCHART`.
+- **LAYOUT** — `RING`, `GROUPS`, `MIND MAP`, `FLOWCHART`, `SHOW GROUPS`
+  toggle, `GROUP MODE` (`SMART` / `FOLDERS` / `AUTO`), block size and path size
+  sliders.
 - **BLOCKS** — block style + live preview, block palette.
 - **VAULT & ABOUT** — rescan vault, fit graph, reset defaults, vault path,
   settings path, version and shortcuts.
@@ -218,8 +228,9 @@ needs `confirm:true`), `list_folders`, `create_folder`, `rename_folder`,
 `duplicate_note`, `add_value` (make a new value; also a `+ VALUE` chip in the
 app's DATA readout), `rename_data`, `delete_data`, `remove_transfer`,
 `get_settings`, `update_settings`, `open_settings`, `fit_graph`, `set_zoom`,
-`set_data_feed`, `screenshot`, `open_note`, `set_flow_paused`, `set_layout`,
-`app_status` — 35 tools in total.
+`set_data_feed`, `screenshot`, `open_note`, `set_flow_paused`, `set_layout`
+(now accepts `groups`), `list_groups`, `focus_group`, `app_status` — 38 tools
+in total.
 
 ## Package contents
 
@@ -234,8 +245,8 @@ The `.pkg.tar.zst` package installs:
 
 ## Version
 
-**beta1.5** — Arch package version `beta1.5-3` (package filename
-`pixelflow-beta1.5-3-x86_64.pkg.tar.zst`).
+**beta1.6** — Arch package version `beta1.6-1` (package filename
+`pixelflow-beta1.6-1-x86_64.pkg.tar.zst`).
 
 ---
 
