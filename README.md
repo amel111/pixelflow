@@ -1,8 +1,8 @@
 # PIXELFLOW
 
-![PIXELFLOW beta1.7](assets/banner.png)
+![PIXELFLOW beta2.0](assets/banner.png)
 
-**beta1.7**
+**beta2.0**
 
 A local-first note graph that moves like a training run. Obsidian-style markdown
 vault, wiki links, note editor, and a living graph made of crisp square pixels.
@@ -23,7 +23,7 @@ Rebuild after changes: `cargo build --release`
 Prebuilt public download (no source code):
 <https://github.com/amel111/pixelflow> — download the `.pkg.tar.zst` from
 [Releases](https://github.com/amel111/pixelflow/releases), then
-`sudo pacman -U pixelflow-beta1.7-1-x86_64.pkg.tar.zst`.
+`sudo pacman -U pixelflow-beta2.0-1-x86_64.pkg.tar.zst`.
 
 Build from this private source repository:
 
@@ -33,7 +33,7 @@ entry + icon in all standard hicolor sizes). Build it and install with pacman:
 ```sh
 cd ~/Projects/pixelflow
 ./packaging/build.sh
-sudo pacman -U dist/pixelflow-beta1.7-1-x86_64.pkg.tar.zst
+sudo pacman -U dist/pixelflow-beta2.0-1-x86_64.pkg.tar.zst
 ```
 
 After installing, **PIXELFLOW** appears in the application menu with its icon
@@ -80,9 +80,10 @@ modified age.
   `Coffee Ledger`). Nothing is stored anywhere else.
 - **Graph**: square nodes sized by link count; hollow squares are missing notes
   (click one to create the file). Links are thin lanes; orange packets ride each
-  link from a note to what it references. Notes are grouped into topic groups
-  and arranged with footprint-aware, collision-free layouts (see **Grouping &
-  layouts** below).
+  link from a note to what it references. Long paths stay visible while crossing
+  the viewport even when both endpoint nodes are off-screen. Notes are grouped
+  into topic groups and arranged with footprint-aware, collision-free layouts
+  (see **Grouping & layouts** below).
 - **Editor**: opens as a right-hand overlay. Click any note in the sidebar or
   graph to open it. Saves on every keystroke; `[[Wiki Links]]` are re-parsed
   after you pause typing. `·` chips exist, `+` chips are missing notes you can
@@ -475,6 +476,19 @@ balance = round(total_in - total_out, 2)
    `Belanja` uses `receive` from `BRIMO` so `BRIMO/saldo` drops from `300000`
    to `235000` after `65000` of spending.
 
+## Performance
+
+Large vaults stay fluid: the sidebar list is virtualized and cached, the DATA
+FEED strip only draws visible cells, graph edges are culled as whole polylines
+once per frame, and group layouts resolve overlaps with a spatial hash. On a
+1,000-note / 1,001-cell chain vault (`ThousandData`) the frame runs at 60 fps
+(~1.7 ms CPU per frame, ~1.35 ms graph drawing, ~0.17 ms sidebar).
+
+Opt-in frame profiler: `PIXELFLOW_PROFILE=1` prints per-phase timings
+(`frame`, `graph_ui`, `sidebar`, `tick_data`, ...) to stderr periodically;
+`PIXELFLOW_PROFILE_EVERY=30` sets the reporting interval in frames. Off by
+default.
+
 ## Controls
 
 | Input | Action |
@@ -515,6 +529,7 @@ balance = round(total_in - total_out, 2)
   map/flowchart), overlap resolver, bounds, edge packets, data lanes
 - `src/graph_view.rs` — canvas drawing, headers/frames/tethers/buses, legend,
   hover highlighting, camera, click, HUD
+- `src/prof.rs` — opt-in env-gated frame profiler (`PIXELFLOW_PROFILE=1`)
 - `src/app.rs` — launcher home screen, sidebar file manager, editor overlay,
   shortcuts, transfer banner, screenshot harness, inline `+ VALUE` data prompt,
   control socket (`status`, `open`, `layout`, `fit`, `shot`, `fm`, `settings`,
@@ -621,6 +636,8 @@ override the data style/palette for that run without saving.
 and `PIXELFLOW_ZOOM=1.0` override the block style and initial zoom for QA.
 `PIXELFLOW_LAUNCHER=1` / `0` forces the launcher on/off for a run; without it
 the launcher follows `show_launcher` in settings.
+`PIXELFLOW_PROFILE=1` enables the opt-in frame profiler (`PIXELFLOW_PROFILE_EVERY`
+sets the reporting interval, default 120 frames).
 
 Other control socket commands: `{"cmd":"feed","open":true|false}` (or omit
 `open` to toggle) for the DATA FEED strip, `{"cmd":"zoom","zoom":1.5}` (clamped
