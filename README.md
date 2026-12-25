@@ -70,7 +70,11 @@ modified age.
 - **Editor**: opens as a right-hand overlay. Click any note in the sidebar or
   graph to open it. Saves on every keystroke; `[[Wiki Links]]` are re-parsed
   after you pause typing. `·` chips exist, `+` chips are missing notes you can
-  click to create. `IN` lists backlinks.
+  click to create. `IN` lists backlinks. `OUT` and `IN` show their counts,
+  scroll when they grow past about four rows, and each has a `SEARCH` /
+  `CLOSE` field to filter chips by note name (`no match` when empty; `Esc`
+  closes the search field first). Link searches reset when you open another
+  note.
 - **Files (file manager)**: the sidebar is a full folder tree for the vault
   (see below): folders and notes, create/rename/delete/move/duplicate, inline
   prompts, drag-and-drop, search across titles and folders, and metadata for
@@ -148,6 +152,14 @@ In the app:
 - Press `D` to toggle the bottom **DATA FEED** strip (shows on startup when the
   vault has data; `PIXELFLOW_FEED=0` hides it, `PIXELFLOW_FEED=1` forces it).
   Click a row to open its note. Values flash orange when they change.
+  `+N MORE` expands the strip (up to ~60% of the canvas) so the full list
+  scrolls with the mouse wheel and a scrollbar; `- SHOW LESS` collapses it.
+  The wheel over the expanded feed scrolls the feed instead of zooming the
+  graph. `SEARCH` / `CLOSE` opens a field in the header that filters rows by
+  note name or variable name (`no match` when nothing matches; `Esc` closes
+  the field first).
+- Editor DATA readout shows the first 8 cells; `+N MORE` expands all cells in
+  a scrollable area and `- SHOW LESS` collapses it, in every data style.
 - Data lanes are brighter orange and send packets from the referenced note
   *toward* the note that reads them.
 - **[→] click-to-transfer**: every cell in the editor DATA readout (and the tag
@@ -273,7 +285,8 @@ key is ignored, and older files without `title_size` / `block_color` /
 
 Pick how live values are drawn in the editor **DATA** readout and the bottom
 **DATA FEED** strip (graph node tags stay compact). Every style keeps the
-`[→]` transfer chip, remote `← Note/key` paths, errors, `+N MORE`, clickable
+`[→]` transfer chip, remote `← Note/key` paths, errors, expandable
+`+N MORE` / `- SHOW LESS`, clickable
 feed rows and transfer precision controls.
 
 | Style | Look |
@@ -291,8 +304,9 @@ with `in_`/`income` or `out_`/`expense` form the `IN`/`OUT` sections, any
 cell that reads another same-note cell (directly or through
 `sum_keys("...")`) is `DERIVED`, cells pulling from another note
 (`[[Note]]/key`) are `LINKED`, and plain constants are `VALUES`. Only the
-first 8 cells are shown in section order, followed by `+N MORE`. The DATA
-FEED strip uses the same dots and hubs without the connectors.
+first 8 cells are shown in section order, followed by a clickable `+N MORE`
+button that expands the readout into a scrollable list (`- SHOW LESS` collapses
+it). The DATA FEED strip uses the same dots and hubs without the connectors.
 
 **Data palette** (`LAVA` default, `OCEAN`, `MONO`, `ROSE`, `AURORA`) only
 recolors the `CLUSTER` group ticks, dots and dependency lines; the rest of the
@@ -477,7 +491,7 @@ default.
 | Input | Action |
 | --- | --- |
 | drag | pan graph |
-| scroll / pinch | zoom around pointer |
+| scroll / pinch | zoom around pointer (over the expanded DATA FEED, scroll the feed) |
 | click node / note row | open note (or finish a `[→]` transfer) |
 | hover node | highlight its group + neighbours, full label and data tags |
 | click group header | frame that group's camera |
@@ -495,7 +509,7 @@ default.
 | `F2` | rename the open note |
 | `Ctrl+,` | open the settings sidebar |
 | `Ctrl+F` | focus search |
-| `Esc` | cancel transfer / close editor / clear search |
+| `Esc` | cancel transfer / close editor / clear search (closes DATA FEED or link search first) |
 | `Ctrl+S` | flush pending link refresh (files already autosave) |
 
 ## MCP server
