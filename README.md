@@ -2,19 +2,52 @@
 
 ![PIXELFLOW beta2.0](banner.png)
 
-**beta2.0**
+**beta2.0-7**
 
 A local-first note graph that moves like a training run. Obsidian-style markdown
 vault, wiki links, note editor, and a living graph made of crisp square pixels.
 
+## Mulai cepat (Bahasa Indonesia)
+
+PIXELFLOW adalah catatan markdown biasa yang hidup sebagai graf. Semuanya
+lokal: catatan adalah file `.md` di folder vault, tidak ada server dan tidak
+ada database tersembunyi.
+
+- **Buat vault**: jalankan `pixelflow` → `NEW VAULT...` → pilih contoh lengkap
+  (*contoh lengkap*: coding, second brain, planning, cerita, finansial) atau
+  kerangka singkat. Semua catatan tetap file markdown biasa.
+- **Tautkan catatan**: tulis `[[Nama Catatan]]`; tambahkan label relasi dengan
+  `- memanggil:: [[Endpoint]]`. Garis di kanvas hanya muncul untuk tautan nyata.
+- **Data live**: di dalam catatan, tulis blok ` ```data ` berisi `key = nilai`.
+  Angka bisa dihitung (`total = a + b`, `sum_keys("in_")`, `round(x, 1)`).
+- **Task**: `task_1`, `status_1`, `due_1` di blok data; panel TASKS di editor
+  merangkumnya. **Transaksi**: `in_1 = 50000` / `out_1 = 20000` + `date_`, 
+  `cat_`, `memo_` — total masuk/keluar dihitung otomatis.
+- **Pintasan**: tekan `?` atau `F1` di dalam aplikasi untuk daftar lengkap
+  (`Ctrl+K` cari perintah/catatan, `C` rantai, `F` fokus, `D` data feed,
+  `Space` jeda, `Ctrl+,` settings).
+- **Pengingat task**: task terbuka yang `due_`-nya hari ini atau lewat
+  muncul di strip sidebar (`! N overdue · TASKS`) dan sebagai toast saat
+  aplikasi dibuka; klik strip untuk membuka catatannya.
+- **Diagnosa**: jalankan `pixelflow doctor` (atau `RUN DOCTOR` di
+  SETTINGS → BACKUP & HISTORY) untuk memeriksa vault, settings, socket, MCP,
+  backup, dan penanda versi format data.
+- **Backup**: otomatis harian ke `~/PixelflowBackups` (diubah di
+  SETTINGS → BACKUP & HISTORY). Pulihkan lewat FILES → RESTORE BACKUP;
+  riwayat versi tiap catatan ada di tombol HISTORY editor.
+- **Migrasi dari versi lama**: tidak perlu langkah khusus — buka vault seperti
+  biasa; format markdown tidak berubah dan backup otomatis langsung aktif.
+
+Panduan lengkap (bahasa Inggris) ada di bawah.
+
 ## Install (Arch Linux, pacman)
 
 PIXELFLOW is distributed as a prebuilt Arch Linux package (no source code).
-Download `pixelflow-beta2.0-6-x86_64.pkg.tar.zst` from
+Download `pixelflow-beta2.0-7-x86_64.pkg.tar.zst` from
 [Releases](https://github.com/amel111/pixelflow/releases), then install it:
 
 ```sh
-sudo pacman -U pixelflow-beta2.0-6-x86_64.pkg.tar.zst
+sudo pacman -U pixelflow-beta2.0-7-x86_64.pkg.tar.zst
 ```
 
 The package installs `pixelflow`, `pixelflow-mcp`, the desktop entry and the
@@ -27,6 +60,34 @@ pixelflow                 # opens the launcher (recents / new vault)
 pixelflow ~/SomeFolder    # opens that vault directly
 PIXELFLOW_LAUNCHER=0 pixelflow   # skip the launcher
 ```
+
+### Verify the download (SHA-256)
+
+Every release lists the SHA-256 of the `.pkg.tar.zst` in the release notes.
+Check the file before installing:
+
+```sh
+sha256sum pixelflow-beta2.0-7-x86_64.pkg.tar.zst
+# must match the sha256 printed on the release page
+```
+
+### PKGBUILD / AUR
+
+The Arch package is built from `packaging/PKGBUILD` in the source repository
+(`pkgver=beta2.0`, `pkgrel=7`) and reuses the release binary. It is not
+published to the AUR; build locally with `packaging/build.sh` or install the
+prebuilt package from Releases.
+
+### Uninstall
+
+```sh
+sudo pacman -Rns pixelflow
+```
+
+This removes the binaries, desktop entry, icons and packaged README. Your
+vaults, settings (`~/.config/pixelflow/`) and backups (`~/PixelflowBackups/`)
+are user data and are left untouched — delete those folders yourself only if
+you are sure.
 
 ## Launcher (home screen)
 
@@ -188,6 +249,37 @@ The `CHECK` button switches the sidebar list to a health view:
   click one to open it.
 - **EMPTY LINKS** — `[[targets]]` with no note yet, grouped with the note
   that writes them; click to create the missing note.
+
+## Command palette (Ctrl+K) & quick note navigation
+
+Press `Ctrl+K` anywhere (sidebar, editor, graph) to open the command palette
+at the top centre of the window. It does two things in one box:
+
+- **Commands** — type part of a command name, id or hint (fuzzy subsequence
+  works: `bkp` → *Back up vault now*, `dct` → *Run doctor*). Every action is
+  reachable: new note, save now, search notes, fit graph, pause flow, toggle
+  DATA FEED / topic groups / link labels, clear focus view or chain trace,
+  rescan vault, back up now, run doctor, open settings / help / what's new,
+  and go to the vault launcher.
+- **Notes** — when the query is not empty, matching note titles and folders
+  are listed under `NOTES` (title matches rank first). Choose one to jump
+  straight to that note from anywhere.
+
+`↑` / `↓` (or hover) selects, `Enter` or click runs, `Esc` or `Ctrl+K` closes.
+The `CTRL+K` hint also appears in the graph footer and the help sheet.
+
+## Task reminders
+
+Open tasks (`task_N` + `due_N` in a `data` block, where `status_N` is not
+done/cancelled/archived) are watched automatically:
+
+- the sidebar shows a strip as soon as a task is **overdue** or **due today**
+  (`! 2 overdue · 1 due today · TASKS`), and a toast announces it when the
+  vault opens;
+- the strip turns danger colour when anything is overdue; click it to open
+  the first due note;
+- reminders refresh after every edit/rescan and again at midnight without a
+  restart. Tasks with invalid dates are ignored; done tasks never nag.
 
 ## Undo
 
@@ -657,6 +749,59 @@ vault when you point at a copy):
 A backup made with one version restores into the same or newer version; the
 files inside are plain markdown and can also be copied by hand.
 
+### Automatic backups (new in beta2.0-7)
+
+With `AUTO BACKUP DAILY` on (default), opening a vault also writes a verified
+backup once per day (age ≥ ~22 h) into the backup folder — you never have to
+remember. Settings offer:
+
+- a custom backup folder (`BACKUP FOLDER`, default `~/PixelflowBackups`),
+- retention: keep N **daily** and N **weekly** backups (oldest pruned),
+- the latest backup's path and age, plus a `BACKUP NOW` button.
+
+Every backup is **verified** after writing (file count + CRC of the stored
+zip), and restoring always verifies before touching the folder.
+
+### Note history & trash (new in beta2.0-7)
+
+- Every save keeps the previous version under `<vault>/.history/<Note>/<unix>.md`
+  (throttled to one snapshot per 5 minutes while typing). Open a note and press
+  the `HISTORY` button in the editor to list, preview and restore versions.
+- Deleted notes move to `<vault>/.trash/` and are pruned after
+  `TRASH DAYS` (default 30). Both folders are skipped by backups, search and
+  the graph.
+- All writes (notes, settings, history, vault book) are **atomic**: a
+  temporary file + rename, so a crash or power cut cannot half-write a note.
+
+## Doctor (`pixelflow doctor`)
+
+One diagnostic report, available three ways:
+
+- **Terminal**: `pixelflow doctor [--json] [VAULT_DIR]`. With no folder it
+  checks `$PIXELFLOW_VAULT`, then the current vault from `vaults.json`, then
+  the default vault. Exit code `0` when there are no failures (warnings are
+  fine), `1` when something is broken — handy in scripts and CI.
+- **In app**: SETTINGS → BACKUP & HISTORY → `RUN DOCTOR`, or start with
+  `PIXELFLOW_DOCTOR=1` to open the sheet on launch.
+- **Agent**: the MCP tool `doctor` returns the same report.
+
+It checks: vault readable, `vaults.json` valid, `settings.json` valid, app
+socket healthy, MCP server (`pixelflow-mcp` on PATH and an in-process
+initialize → tools/list handshake), backup folder writable, latest backup zip
+valid (CRC + file count), and the **data-format marker**: note/link/data
+counts, parse errors and the app version + release tag
+(`format: md-v1`). Every line is OK / WARN / FAIL with a concrete fix hint:
+
+```
+PIXELFLOW doctor  ·  beta2.0 (beta2.0-7)  ·  format md-v1
+vault    /home/you/PixelflowVault
+7 checks · 1 warning
+  OK   vault readable        12 notes, 20 links, 3 data values, 0 parse errors
+  OK   vaults.json valid     ...
+  WARN app socket            app is not running (CLI/MCP still work)
+  ...
+```
+
 ## Performance
 
 Large vaults stay fluid: the sidebar list is virtualized and cached, the DATA
@@ -664,6 +809,13 @@ FEED strip only draws visible cells, graph edges are culled as whole polylines
 once per frame, and group layouts resolve overlaps with a spatial hash. On a
 1,000-note / 1,001-cell chain vault (`ThousandData`) the frame runs at 60 fps
 (~1.7 ms CPU per frame, ~1.35 ms graph drawing, ~0.17 ms sidebar).
+
+**10,000 notes**: tested with a synthetic vault of 10,000 notes in 5 folders,
+20,000 links and 10,000 data cells; average frame ≈ 13–15 ms (graph ≈ 12.5 ms,
+of which nodes 3.5 ms and edge mesh 3.2 ms, sidebar 0.25 ms, vault scan
+0.00 ms because signatures are watched on a background thread). Dense graphs
+(>900 visible edges) draw every link as one triangle mesh and skip per-edge
+labels/arrowheads/packets to stay under the 16 ms target.
 
 Opt-in frame profiler: `PIXELFLOW_PROFILE=1` prints per-phase timings
 (`frame`, `graph_ui`, `sidebar`, `tick_data`, ...) to stderr periodically;
@@ -692,11 +844,13 @@ default.
 | `Ctrl+N` | new note in the selected folder |
 | `F2` | rename the open note |
 | `Ctrl+,` | open the settings sidebar |
+| `Ctrl+K` | command palette: run any command or jump to a note |
 | `Ctrl+F` | focus search |
 | `Esc` | cancel transfer / close editor / clear search / leave focus view or chain panel (closes DATA FEED or link search first) |
 | `C` (not typing) | open / close the chain trace panel for the focused or open note |
 | `Ctrl+Z` (not typing) | undo the last file-manager action or programmatic note edit |
 | `Ctrl+S` | flush pending link refresh (files already autosave) |
+| `?` / `F1` | open the in-app help sheet (shortcuts + feature tour) |
 
 ## MCP server
 
@@ -709,7 +863,9 @@ pixelflow-mcp --vault ~/SomeDir
 ```
 
 Tools: `list_vaults`, `backup_vault`, `restore_vault`, `create_vault` (optional
-`template`), `list_templates`, `apply_template`, `switch_vault`,
+`template`, optional `mode`: `skeleton` default or `full`), `list_templates`,
+`apply_template` (optional `mode`), `switch_vault`, `doctor` (same report as
+`pixelflow doctor`),
 `list_notes`, `read_note`, `search_notes`, `get_backlinks`,
 `set_link_label`, `trace_chain`, `shortest_path`, `get_graph`,
 `list_tasks`, `edit_transaction`, `delete_transaction`,
@@ -775,3 +931,76 @@ Example MCP client config (OpenCode):
   "disabled": false
 }
 ```
+
+## CHANGELOG
+
+### beta2.0-7 (Tahap A + B: tahan lama & onboarding)
+
+- **Atomic writes everywhere** — notes, settings, vault book, history and
+  trash entries are written to a temp file and renamed, so a crash or power
+  cut can never leave a half-written note.
+- **Automatic daily backup** — opening a vault writes a verified backup once
+  per day (retention: 14 daily + 8 weekly by default, configurable). Backups
+  live in `~/PixelflowBackups` or a custom folder; `.trash`/`.history` are
+  excluded.
+- **Backup & restore upgrades** — backups now also carry `_config/`
+  (settings.json + vaults.json) and restoring can optionally bring them back;
+  RESTORE gained an in-app file picker, RECENT backup chips and a VERIFY
+  button; damaged zips are rejected before anything is touched.
+- **Note history** — every save snapshots the previous content under
+  `.history/<Note>/` (throttled); restore any version from the editor's
+  HISTORY panel.
+- **Trash with a timer** — deleted notes go to `.trash/` and are pruned after
+  N days (default 30, configurable).
+- **In-app help** — press `?` or `F1` (or the `?` chip in the sidebar) for a
+  sheet with every shortcut and short explanations of link labels, focus,
+  chain, tasks, transactions, backups and where the user guide lives.
+- **What's new** — after an update, a one-time "WHAT'S NEW" sheet summarises
+  the changes and the migration (none needed); it only shows once per release.
+- **Full sample vaults** — `NEW VAULT` templates now offer *kerangka*
+  (3-note framework) or *contoh lengkap*: a full, believable vault per use
+  (coding / second brain / planning / cerita / finansial) with linked notes,
+  worked data cells, tasks and ledgers. MCP `create_vault` / `apply_template`
+  gained a `mode` argument (`skeleton` / `full`).
+- **`pixelflow doctor`** — CLI (`pixelflow doctor [--json] [vault]`, exit 0/1),
+  SETTINGS → BACKUP & HISTORY → `RUN DOCTOR` sheet, and MCP `doctor` tool all
+  share one report: vault/settings/vaults.json readability, app socket, MCP
+  handshake, backup folder + last zip validity, and a data-format marker
+  (`format: md-v1`, note/link/data counts, parse errors, version). The app
+  sheet's `RUN DOCTOR` and `PIXELFLOW_DOCTOR=1` open it.
+- **10,000-note scale** — background signature watcher (`~0.5 s`) removes the
+  blocking vault scan from the frame loop; dense graphs draw links as one
+  mesh; synthetic 10k vault stays ≈ 13–15 ms/frame.
+- **Task reminders** — overdue / due-today open tasks show as a sidebar strip
+  (click to jump to the note) and a startup toast; refreshed after edits and
+  at midnight.
+- **Command palette (`Ctrl+K`)** — fuzzy search every command and every note
+  (title/folder, subsequence friendly); `↑↓` select, `Enter` run/jump, `Esc`
+  close.
+- **Release guard** — 1,000-note `tests/smoke.rs` (open/rescan, data, tasks,
+  doctor, backup/verify/restore, atomic save + history), `scripts/smoke.sh`,
+  and GitHub Actions CI (Ubuntu, egui libs, `cargo test --locked` + release
+  build) run before every release.
+- **Distribution** — SHA-256 alongside every release asset, PKGBUILD in the
+  source repo (`pkgrel=7`), uninstall and verification instructions in this
+  README.
+- 106 library tests + 44 binary tests + 1 smoke integration test pass.
+
+### beta2.0-6
+
+- Fase 7 release engineering: launcher polish, transfer semantics, MCP backup
+  tools, packaging and the public release pipeline (see release notes).
+
+## Migrasi / upgrading
+
+- **beta2.0-5 → beta2.0-6**: no manual steps. Install the new package, start
+  `pixelflow` and open your vault as usual — notes stay plain markdown.
+- **beta2.0-6 → beta2.0-7**: no manual steps either. On first start the app
+  shows the one-time WHAT'S NEW sheet, enables automatic daily backups (turn
+  it off in SETTINGS → BACKUP & HISTORY if you prefer manual), and starts
+  keeping note history in `.history/` plus 30-day trash. Old vaults, old
+  settings files and old backups keep working; the data format is unchanged.
+  Run `pixelflow doctor` after upgrading for a health check (format marker:
+  `md-v1`).
+- Downgrading is safe: files on disk stay plain markdown and folders like
+  `.history/` and `.trash/` are simply ignored by older versions.
