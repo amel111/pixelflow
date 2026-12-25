@@ -249,7 +249,11 @@ saved to `~/.config/pixelflow/settings.json` (override the file with
 `PIXELFLOW_SETTINGS=/path/to/settings.json`).
 
 - **MOTION** — pause/resume flow, motion speed (`0.25×`, `0.5×`, `1×`, `2×`),
-  packets on links.
+  packets on links, and the **PARTICLES** section for the particles that run
+  along path strings toward block nodes: **particle density** (0.25–3.0× how
+  many ride each path, default 1×), **particle speed** (0.25–3.0× travel
+  multiplier, default 1×), **particle size** (0.5–2.0× square and trail scale,
+  default 1×) and **particle trail** (fading tail on/off, default on).
 - **CANVAS** — grid dots, bottom-right key hints, editor overlay width
   (32–52% of the window, clamped 380–640 px).
 - **LAYOUT** — how note blocks are arranged on the canvas (`RING` default,
@@ -562,7 +566,8 @@ guard), `remove_transfer` (`title`, `key`; only live `[[Note]]/key` cells),
 `get_settings`, `update_settings` (`settings` patch; rejects unknown keys,
 wrong types and out-of-range values with no partial write; supports
 `block_size`, `path_size`, `title_size`, `block_color` (hex like
-`"#ff8a38"`), `show_groups`, `group_mode`), `open_settings`
+`"#ff8a38"`), `show_packets`, `particle_density`, `particle_speed`,
+`particle_size`, `particle_trail`, `show_groups`, `group_mode`), `open_settings`
 (`open`: bool), `fit_graph`, `set_zoom` (`zoom`: 0.22–3.2 or `action`:
 `in`/`out`/`reset`), `set_data_feed` (`open`: bool, or omit to toggle),
 `screenshot` (`path`: `.png`, optional `frames`: 0–120), `open_note`,
