@@ -10,11 +10,11 @@ vault, wiki links, note editor, and a living graph made of crisp square pixels.
 ## Install (Arch Linux, pacman)
 
 PIXELFLOW is distributed as a prebuilt Arch Linux package (no source code).
-Download `pixelflow-beta2.0-5-x86_64.pkg.tar.zst` from
+Download `pixelflow-beta2.0-6-x86_64.pkg.tar.zst` from
 [Releases](https://github.com/amel111/pixelflow/releases), then install it:
 
 ```sh
-sudo pacman -U pixelflow-beta2.0-5-x86_64.pkg.tar.zst
+sudo pacman -U pixelflow-beta2.0-6-x86_64.pkg.tar.zst
 ```
 
 The package installs `pixelflow`, `pixelflow-mcp`, the desktop entry and the
@@ -88,6 +88,115 @@ modified age.
   source note back to the note that reads it. Values can also actually move:
   `send(...)` / `receive(...)` debit the source balance and credit the target.
 
+## Five uses, one tool
+
+PIXELFLOW is one connected-notes app used five ways; every feature below is
+shared by all of them:
+
+| Use | How it looks in PIXELFLOW |
+| --- | --- |
+| **Project coding** | one note per service / endpoint / database, linked with labels like `calls:: [[payment-api]]`, `stores:: [[users-db]]`. Focus a service, trace what breaks if it changes, and let an agent read the same chain. |
+| **Second brain** | ideas link to their sources and summaries (`source:: [[Book]]`, `summarised in:: [[Summary]]`). Content search finds old notes by a phrase in the body, CHECK lists notes nothing links to. |
+| **Project planning** | `task_N = "..."`, `status_N`, `due_N`, `blocker_N` in a `data` block; the editor shows a TASKS panel grouped by status with due dates and blockers, and the graph shows project status at a glance. |
+| **Story planning** | character, place and chapter notes linked together (`lives in:: [[Harbour]]`, `appears in:: [[Chapter 01]]`); focus view keeps a large cast readable. |
+| **Finances** | wallet notes with `in_N` / `out_N` ledgers, dates and categories; add/edit/delete transactions from a form, see the monthly recap plus a combined recap of every wallet, and keep separate vaults for separate books. |
+
+Start a new vault from a **starter template** for any of these (see
+**Templates** below), or keep using plain notes — a template only writes
+ordinary markdown files you can edit or delete.
+
+## Link labels
+
+Write a relationship label in front of any wiki link on a line:
+
+```markdown
+- calls:: [[payment-api]]
+- stores:: [[users-db]]
+calls:: [[payment-api]]
+```
+
+The label is plain markdown text: plain `[[links]]`, aliases (`[[Note|alias]]`)
+and anchors (`[[Note#Heading]]`) keep working, and old notes without labels
+are read exactly as before. The label appears on the graph line near the
+target and in `OUT` / `IN` chips in the editor. Turn labels off under
+`SET → LAYOUT → LINK LABELS` when the map gets busy (they still show for the
+hovered or selected note). An agent can set, clear and read labels with the
+MCP tools `set_link_label` and `get_backlinks`; `read_note` and `get_graph`
+return each link's label.
+
+## Focus view
+
+Click any node to focus its neighbourhood instead of the whole map:
+
+- A small panel under the graph header shows the focused note, `HOPS` with
+  `1`, `2` and `3` buttons (direct neighbours up to three links away), and two
+  filter rows: `LABEL` (only follow links with that label, or `ALL`) and
+  `FOLDER` (only notes in that folder, or `ALL`). Each row has `◂` / `▸`
+  steppers.
+- `CLEAR` (or `Esc`) returns to the full map. Clicking another node moves the
+  focus; opening a note from outside the focus leaves the focus so the note
+  is always visible.
+- Large vaults with hundreds of links stay readable because only the
+  neighbourhood is drawn and framed.
+
+## Trace chain
+
+Press `C` (or click `TRACE` in the focus panel) to open the chain panel for
+the focused/edited note:
+
+- **WHAT DEPENDS ON THIS** — notes that link to this note directly or through
+  other notes (what breaks if this note changes), each with its hop distance.
+- **THIS DEPENDS ON** — notes this note links to, directly or through others.
+- **PATH TO** — type another note title to see the shortest link path between
+  the two notes (links may be followed in either direction); `no path` when
+  they are not connected.
+- Click a row to jump to that note. `Esc` or the close chip closes the panel.
+- From an agent: `trace_chain` (title) returns `dependents` and
+  `dependencies` with depths; `shortest_path` (from, to) returns the path and
+  hop count. `get_graph` edges carry labels and `get_backlinks` lists inbound
+  links.
+
+## Templates
+
+`NEW VAULT...` has a `TEMPLATE` row with one chip per starter template plus
+`NONE` (plain starter notes):
+
+| Template | Notes it writes |
+| --- | --- |
+| `CODING` | `Service`, `Endpoint`, `Database` — a service calls its endpoint and stores to its database, with labelled links and starter data |
+| `SECOND BRAIN` | `Ide`, `Sumber`, `Rangkuman` — an idea comes from a source and is tidied in a summary |
+| `PLANNING` | `Task`, `Status`, `Penghambat` — tasks with `status_N`, `due_N`, `blocker_N`, plus a status note and a blocker note |
+| `CERITA` | `Tokoh`, `Lokasi`, `Bab` — character, place and chapter notes linked together |
+| `FINANSIAL` | `Dompet`, `Jatah`, `Buku Kas` — wallet, budget split and cash book with `in_`/`out_` totals |
+
+Applying a template writes ordinary `.md` notes and never overwrites an
+existing file. From an agent, `list_templates` lists the templates,
+`create_vault` accepts a `template` id, and `apply_template` (template, optional
+path) adds a template's notes to any vault. Each template is also an MCP
+resource at `pixelflow://templates/{id}`.
+
+## Search & CHECK
+
+The sidebar search box filters notes by title, folder and **note content**:
+typing a phrase finds the note and shows the matching lines (with line
+numbers) under the title; click a match to open the note. `Esc` clears the
+search.
+
+The `CHECK` button switches the sidebar list to a health view:
+
+- **ORPHAN NOTES** — notes that nothing links to (and that link to nothing),
+  click one to open it.
+- **EMPTY LINKS** — `[[targets]]` with no note yet, grouped with the note
+  that writes them; click to create the missing note.
+
+## Undo
+
+`Ctrl+Z` (when no text field has focus) unwinds the last file-manager action
+— create, rename, move, delete to `.trash` — and programmatic note edits such
+as adding a data value or applying a transaction form change. Inside a text
+field `Ctrl+Z` keeps the normal text undo. Undo restores deleted items from
+`.trash` and renames/moves files back; a toast confirms.
+
 ## Live data & transfers
 
 Put this in any note:
@@ -117,11 +226,27 @@ than it holds` warning.
 
 Supported: `+ - * / %` (and unary `-`), parentheses, `_` digit separators,
 `scientific` notation, string `+` concatenation when either side is text,
-functions `abs(x)`, `floor(x)`, `ceil(x)`, `sqrt(x)`, `round(x [, digits])`,
-`min(...)`, `max(...)`, `sum(...)` (1–16 args), `len(x)`, and
-`sum_keys("prefix")` (adds every cell in the same note whose key starts with
-the prefix, e.g. `total_in = sum_keys("in_")`). Divide-by-zero, bad syntax,
-missing notes/keys and cycles show up as `ERR: ...` instead of crashing.
+comparisons `==`, `!=`, `<`, `<=`, `>`, `>=` and the logic keywords `and`,
+`or`, `not` plus `true` / `false` (a comparison gives a truth value shown as
+`true`/`false`), the lazy conditional `if(condition, then [, else])` (only the
+taken branch is evaluated, so `if(total > 0, 100 / total, 0)` never divides by
+zero), functions `abs(x)`, `floor(x)`, `ceil(x)`, `sqrt(x)`,
+`round(x [, digits])`, `min(...)`, `max(...)`, `sum(...)` (1–16 args),
+`len(x)`, and `sum_keys("prefix")` (adds every cell in the same note whose key
+starts with the prefix, e.g. `total_in = sum_keys("in_")`). Divide-by-zero, bad
+syntax, missing notes/keys and cycles show up as `ERR: ...` instead of
+crashing.
+
+Example:
+
+```data
+income = 4500000
+spent = 3250000
+saved = income - spent
+in_plus = saved > 0
+status = if(in_plus, "surplus", "deficit")
+bonus = if(in_plus and saved >= 1000000, 10, 0)
+```
 
 ### Sending and receiving values (money semantics)
 
@@ -437,6 +562,26 @@ balance = round(total_in - total_out, 2)
   shows a **RECAP** panel with money in and out per month, newest first, and a
   per-category breakdown under each month (biggest spending first, undated
   entries under `no date`, uncategorised ones under `other`).
+- **Transaction form**: the editor shows a **TRANSACTIONS** panel with a
+  `+ TRANSACTION` button. Pick `IN` or `OUT`, type an amount, date (default
+  today), category and optional memo, then save — the app writes the next
+  `in_N` / `out_N` line with its `date_` / `cat_` / `memo_` tags and the
+  totals update. Each listed transaction has `EDIT` (change any field in
+  place) and `DELETE` (removes that entry and its tags); both are undoable.
+- **Combined recap**: an **ALL WALLETS** block under RECAP sums every wallet
+  in the vault (any note with a ledger: `total_in` / `total_out` /
+  `balance` or `in_`/`out_` entries), showing each wallet's balance and a
+  combined total `Σ`, then the combined per-month and per-category breakdown.
+  Keep separate vaults for separate books, or one vault with several wallet
+  notes — both work.
+- **Tasks**: any note with `task_N = "text"` cells (optionally `status_N`,
+  `due_N`, `blocker_N`; `tenggat_N` / `penghambat_N` are accepted aliases)
+  shows a **TASKS** panel grouped by status (`todo` when `status_N` is
+  missing, `in progress`, `blocked`, `review`, `done`, then any other
+  status), earliest due date first, overdue dates marked red and blockers
+  shown next to the task. From an agent, `list_tasks` returns the tasks
+  grouped by status with `overdue` / `due_today` flags and filters by
+  `status` or `title`.
 - From an agent, the MCP tool `record_funds` adds the next `in_N` / `out_N`
   cell (amount rounded to `decimals`, default 2), optionally with `memo`,
   `date` (default: today) and `category`, and returns the new `total_in`,
@@ -491,6 +636,27 @@ balance = round(total_in - total_out, 2)
    `Belanja` uses `receive` from `BRIMO` so `BRIMO/saldo` drops from `300000`
    to `235000` after `65000` of spending.
 
+## Backup & restore
+
+The FILES menu has two vault-level actions (and they never touch the real
+vault when you point at a copy):
+
+- **BACKUP VAULT (.zip)** — writes a portable `.zip` of the open vault to
+  `~/PixelflowBackups/<vault>-<timestamp>.zip` (override the folder with
+  `PIXELFLOW_BACKUPS_DIR`). Every note, folder and data file is included;
+  `.trash` and symlinks are skipped. The toast reports the path, note count and
+  size. From an agent: `backup_vault` (optional `vault` name/path and `path`
+  destination).
+- **RESTORE BACKUP...** — asks for the `.zip` and a destination folder
+  (default `~/PixelflowVaults/<backup-name>-restored`), extracts the backup
+  into that new or empty folder, and opens it as the active vault. It refuses
+  a non-empty folder, never overwrites existing notes, and rejects crafted
+  zip paths that would escape the target folder. From an agent:
+  `restore_vault` (`backup`, optional `path`, `open` default true).
+
+A backup made with one version restores into the same or newer version; the
+files inside are plain markdown and can also be copied by hand.
+
 ## Performance
 
 Large vaults stay fluid: the sidebar list is virtualized and cached, the DATA
@@ -527,7 +693,9 @@ default.
 | `F2` | rename the open note |
 | `Ctrl+,` | open the settings sidebar |
 | `Ctrl+F` | focus search |
-| `Esc` | cancel transfer / close editor / clear search (closes DATA FEED or link search first) |
+| `Esc` | cancel transfer / close editor / clear search / leave focus view or chain panel (closes DATA FEED or link search first) |
+| `C` (not typing) | open / close the chain trace panel for the focused or open note |
+| `Ctrl+Z` (not typing) | undo the last file-manager action or programmatic note edit |
 | `Ctrl+S` | flush pending link refresh (files already autosave) |
 
 ## MCP server
@@ -540,7 +708,11 @@ pixelflow-mcp                     # uses PIXELFLOW_VAULT or ~/PixelflowVault
 pixelflow-mcp --vault ~/SomeDir
 ```
 
-Tools: `list_notes`, `read_note`, `search_notes`, `get_backlinks`, `get_graph`,
+Tools: `list_vaults`, `backup_vault`, `restore_vault`, `create_vault` (optional
+`template`), `list_templates`, `apply_template`, `switch_vault`,
+`list_notes`, `read_note`, `search_notes`, `get_backlinks`,
+`set_link_label`, `trace_chain`, `shortest_path`, `get_graph`,
+`list_tasks`, `edit_transaction`, `delete_transaction`,
 `get_data` (all evaluated cells, sources, transfers, errors, overspend
 `warnings` and per-month `recap`; optional `title`), `set_data` (set `title` +
 `key` to a number or string, updating or adding the line in the data block),
@@ -582,7 +754,9 @@ folder, colour index, hub title, note count, note titles and hidden flag),
 in the running app), `app_status`. Folder tools (`create_folder`,
 `rename_folder`, `move_note`, `delete_folder`) update group membership and
 names on the next sync.
-Resources: `pixelflow://graph`, `pixelflow://notes/{title}` (URI-encoded).
+Resources: `pixelflow://graph`, `pixelflow://notes/{title}` (URI-encoded),
+`pixelflow://templates/{id}` (one per starter template). `search_notes`
+searches note bodies and returns matching lines with line numbers.
 The tool schemas and `get_settings` / `update_settings` document every
 supported setting id and range; the DATA readout in the app also has a
 `+ VALUE` chip that adds a new cell inline.
