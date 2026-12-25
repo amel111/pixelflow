@@ -1,49 +1,32 @@
 # PIXELFLOW
 
-![PIXELFLOW beta2.0](assets/banner.png)
+![PIXELFLOW beta2.0](banner.png)
 
 **beta2.0**
 
 A local-first note graph that moves like a training run. Obsidian-style markdown
 vault, wiki links, note editor, and a living graph made of crisp square pixels.
 
-## Run
-
-```sh
-cd ~/Projects/pixelflow
-./target/release/pixelflow                 # opens the launcher (recents / new vault)
-./target/release/pixelflow ~/SomeFolder    # opens that vault directly
-PIXELFLOW_LAUNCHER=0 ./target/release/pixelflow   # skip the launcher
-```
-
-Rebuild after changes: `cargo build --release`
-
 ## Install (Arch Linux, pacman)
 
-Prebuilt public download (no source code):
-<https://github.com/amel111/pixelflow> — download the `.pkg.tar.zst` from
-[Releases](https://github.com/amel111/pixelflow/releases), then
-`sudo pacman -U pixelflow-beta2.0-1-x86_64.pkg.tar.zst`.
-
-Build from this private source repository:
-
-The repository ships an Arch package (binary + `pixelflow-mcp` + `.desktop`
-entry + icon in all standard hicolor sizes). Build it and install with pacman:
+PIXELFLOW is distributed as a prebuilt Arch Linux package (no source code).
+Download `pixelflow-beta2.0-1-x86_64.pkg.tar.zst` from
+[Releases](https://github.com/amel111/pixelflow/releases), then install it:
 
 ```sh
-cd ~/Projects/pixelflow
-./packaging/build.sh
-sudo pacman -U dist/pixelflow-beta2.0-1-x86_64.pkg.tar.zst
+sudo pacman -U pixelflow-beta2.0-1-x86_64.pkg.tar.zst
 ```
 
-After installing, **PIXELFLOW** appears in the application menu with its icon
-(3×3 pixel mark on true black) and can be started from a terminal with
-`pixelflow`. The app window also sets the same icon in the taskbar/titlebar.
-Desktop file: `assets/pixelflow.desktop`; icon source:
-`assets/icon.svg`, rendered to PNGs under `assets/icons/hicolor/`.
-Re-run `./packaging/build.sh` after code changes to rebuild the package.
-Source build: `packaging/PKGBUILD` (uses Cargo, `--offline` with the local
-crate cache).
+The package installs `pixelflow`, `pixelflow-mcp`, the desktop entry and the
+app icon in all standard hicolor sizes. After installing, **PIXELFLOW**
+appears in the application menu with its icon (3×3 pixel mark on true black)
+and can be started from a terminal:
+
+```sh
+pixelflow                 # opens the launcher (recents / new vault)
+pixelflow ~/SomeFolder    # opens that vault directly
+PIXELFLOW_LAUNCHER=0 pixelflow   # skip the launcher
+```
 
 ## Launcher (home screen)
 
@@ -515,44 +498,14 @@ default.
 | `Esc` | cancel transfer / close editor / clear search |
 | `Ctrl+S` | flush pending link refresh (files already autosave) |
 
-## Code map
-
-- `src/main.rs` — entry point, window setup, optional vault folder arg
-- `src/theme.rs` — colors (true black, bone, signal orange) and font install
-- `src/vault.rs` — vault scan, wiki-link parser, seed notes, save, folder tree
-  and file-manager operations (create/rename/move/duplicate/trash; inbound
-  link rewrite on rename)
-- `src/data.rs` — ` ```data ` block parser, expression evaluator, Dataset, value edits, transfers (with optional rounding), ledger entries, `note_graph` grouping for CLUSTER
-- `src/groups.rs` — grouping core: folder seeding, hoist, root attachment,
-  deterministic Louvain, small-group merge, hub/name/colour
-- `src/graph.rs` — footprint measurement, four layouts (ring/groups/mind
-  map/flowchart), overlap resolver, bounds, edge packets, data lanes
-- `src/graph_view.rs` — canvas drawing, headers/frames/tethers/buses, legend,
-  hover highlighting, camera, click, HUD
-- `src/prof.rs` — opt-in env-gated frame profiler (`PIXELFLOW_PROFILE=1`)
-- `src/app.rs` — launcher home screen, sidebar file manager, editor overlay,
-  shortcuts, transfer banner, screenshot harness, inline `+ VALUE` data prompt,
-  control socket (`status`, `open`, `layout`, `fit`, `shot`, `fm`, `settings`,
-  `feed`, `zoom`, `get_settings`, `set_settings`, `groups`, `focus_group`,
-  `vaults`, `launcher`, `open_vault`, `launcher_action`, `recent_remove`,
-  `vault_menu`, `vault_prompt`)
-- `src/settings.rs` — persisted preferences (`title_size`, `block_color`,
-  `show_launcher`, ...), `DataStyle` enum, JSON load/save
-- `src/datastyle.rs` — PLANET/GAUGE/WAVE/TICKER/CARDS/CLUSTER painters, DATA readout and feed, style preview
-- `assets/fonts/` — Departure Mono (OFL), embedded in the binary
-- `assets/icon.svg`, `assets/icon-256.png`, `assets/icons/hicolor/` — app icon
-  (window icon + desktop launcher)
-- `assets/pixelflow.desktop` — application menu entry
-- `packaging/PKGBUILD`, `packaging/build.sh` — Arch Linux package build
-
 ## MCP server
 
 `pixelflow-mcp` lets any MCP client (OpenCode, Claude Code, Cursor…) read and
 write the same vault and drive the running app.
 
 ```sh
-./target/release/pixelflow-mcp                     # uses PIXELFLOW_VAULT or ~/PixelflowVault
-./target/release/pixelflow-mcp --vault ~/SomeDir
+pixelflow-mcp                     # uses PIXELFLOW_VAULT or ~/PixelflowVault
+pixelflow-mcp --vault ~/SomeDir
 ```
 
 Tools: `list_notes`, `read_note`, `search_notes`, `get_backlinks`, `get_graph`,
@@ -603,69 +556,13 @@ The app rescans the vault every ~0.6 s, so notes written by an agent appear
 on the graph without restarting. App control goes through a local Unix socket
 at `$XDG_RUNTIME_DIR/pixelflow.sock` (override with `PIXELFLOW_SOCKET`).
 
-OpenCode config entry (already added to `~/.config/opencode/opencode.json`):
+Example MCP client config (OpenCode):
 
 ```json
 "pixelflow": {
   "type": "local",
-  "command": ["/home/azz/Projects/pixelflow/target/release/pixelflow-mcp"],
-  "environment": { "PIXELFLOW_VAULT": "/home/azz/PixelflowVault" },
+  "command": ["pixelflow-mcp"],
+  "environment": { "PIXELFLOW_VAULT": "/home/you/PixelflowVault" },
   "disabled": false
 }
 ```
-
-## QA hook
-
-`PIXELFLOW_SHOT=/tmp/shot.png PIXELFLOW_SHOT_FRAMES=120 ./target/release/pixelflow`
-renders a few frames, saves a screenshot, and exits. `PIXELFLOW_OPEN="Graph View"`
-pre-opens a note; `PIXELFLOW_FEED=1` opens the DATA FEED strip (0 keeps it
-closed); `PIXELFLOW_TRANSFER="Market Feed/btc_usd"` starts a `[→]` transfer,
-`PIXELFLOW_TRANSFER_DECIMALS=2` pre-sets its rounding, and
-`PIXELFLOW_TRANSFER_TO="Portfolio"` finishes it on that note.
-`PIXELFLOW_LAYOUT=flowchart` (or `ring`, `groups`, `mindmap`) and
-`PIXELFLOW_GROUP_MODE=smart` (or `folders`, `auto`) pick the graph layout and
-group mode,
-`PIXELFLOW_SETTINGS=/tmp/s.json` loads/saves a throwaway settings file,
-`PIXELFLOW_SETTINGS_OPEN=1` opens the settings panel, and
-the control socket accepts `{"cmd":"settings","open":true|false}` to open or
-close it at runtime, and
-`PIXELFLOW_DATA_STYLE=planet` (or `stack`, `gauge`, `wave`, `ticker`,
-`cards`, `cluster`) and `PIXELFLOW_DATA_PALETTE=ocean` (or `lava`, `mono`, `rose`, `aurora`)
-override the data style/palette for that run without saving.
-`PIXELFLOW_BLOCK_STYLE=pixel` (or `ring`, `orb`, `spiral`, `cloud`, `star`)
-and `PIXELFLOW_ZOOM=1.0` override the block style and initial zoom for QA.
-`PIXELFLOW_LAUNCHER=1` / `0` forces the launcher on/off for a run; without it
-the launcher follows `show_launcher` in settings.
-`PIXELFLOW_PROFILE=1` enables the opt-in frame profiler (`PIXELFLOW_PROFILE_EVERY`
-sets the reporting interval, default 120 frames).
-
-Other control socket commands: `{"cmd":"feed","open":true|false}` (or omit
-`open` to toggle) for the DATA FEED strip, `{"cmd":"zoom","zoom":1.5}` (clamped
-to 0.04–3.2), `{"cmd":"get_settings"}` to read the live settings and settings
-modal state, and `{"cmd":"set_settings","settings":{...}}` to patch them
-instantly and save to disk. Group commands:
-`{"cmd":"groups"}` returns current groups plus hidden ids,
-`{"cmd":"groups","hide":[...],"show":[...]}` hides/shows group ids or names,
-and `{"cmd":"focus_group","group":"Math"}` frames a group by id, key or name.
-
-Launcher and vault commands: `{"cmd":"vaults"}` lists recent vaults with
-selection/filter state, `{"cmd":"launcher"}` returns to the launcher,
-`{"cmd":"open_vault","path":"..."}` opens a vault, `{"cmd":"launcher_action",
-"action":"open"|"new"|"open_prompt"|"sample"|"first"}` triggers launcher actions
-and `{"cmd":"recent_remove","path":"..."}` removes a recent entry;
-`{"cmd":"vault_menu","open":true}` and `{"cmd":"vault_prompt","kind":...}`
-drive the FILES vault menu/prompt. `{"cmd":"settings","open":true,"tab":
-"layout"}` opens the sidebar on a category (`motion`, `canvas`, `layout`,
-`blocks`, `data`, `vault`).
-
-The control socket also accepts `{"cmd":"fm", ...}` to exercise the file
-manager with the same operations as the UI: `op` =
-`select` (`folder`), `create_folder` (`parent`, `name`), `create_note`
-(`folder`, `title`, optional `content`), `rename_note` (`title`, `new_title`),
-`rename_folder` (`folder`, `new_name`), `move_note` (`title`, `folder`),
-`duplicate_note` (`title`), `delete_note` (`title`), `delete_folder`
-(`folder`), `prompt` (`kind`: `newfolder` / `rename` / `renamefolder` /
-`delete` plus the relevant fields), `submit` (optional `input`),
-`cancel_prompt`, `collapse` (`folder`, `collapsed`: bool), and `search`
-(`query`). Responses are `{"ok":true,...}` or `{"ok":false,"error":"..."}`
-with no partial writes on error.
