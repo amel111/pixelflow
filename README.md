@@ -10,11 +10,11 @@ vault, wiki links, note editor, and a living graph made of crisp square pixels.
 ## Install (Arch Linux, pacman)
 
 PIXELFLOW is distributed as a prebuilt Arch Linux package (no source code).
-Download `pixelflow-beta2.0-1-x86_64.pkg.tar.zst` from
+Download `pixelflow-beta2.0-5-x86_64.pkg.tar.zst` from
 [Releases](https://github.com/amel111/pixelflow/releases), then install it:
 
 ```sh
-sudo pacman -U pixelflow-beta2.0-1-x86_64.pkg.tar.zst
+sudo pacman -U pixelflow-beta2.0-5-x86_64.pkg.tar.zst
 ```
 
 The package installs `pixelflow`, `pixelflow-mcp`, the desktop entry and the
@@ -106,6 +106,14 @@ Each line is `key = expr`. Keys are `[A-Za-z_][A-Za-z0-9_.]*`. Values are
 numbers or `"text"`. Cross-note path: `[[Note]]/key` (an alias `|...` or
 heading `#...` after the note is ignored). Local keys in the same block can be
 referenced by name.
+
+Dot-grouped amounts are read as thousands: `500.000` is `500000`, `1.500.000`
+is `1500000`, and `12.500` is `12500` (a single group counts as thousands when
+it ends in `0`). Plain decimals stay decimals, so `1.375`, `0.150` and
+`67420.500` keep their point; the app never writes a decimal that ends in `0`.
+A number below zero is drawn red, and if a `send` / `receive` takes a balance
+under zero the DATA readout and DATA FEED show a red `! key is …: more sent
+than it holds` warning.
 
 Supported: `+ - * / %` (and unary `-`), parentheses, `_` digit separators,
 `scientific` notation, string `+` concatenation when either side is text,
@@ -424,11 +432,18 @@ balance = round(total_in - total_out, 2)
   balance update live because `sum_keys` picks up every matching cell. Keep
   totals named `total_in` / `total_out` so they are not summed themselves.
 - Optional descriptions live in `memo_in_N` / `memo_out_N` text cells.
+- Dated, categorised entries: add `date_in_N = "2026-12-01"` and
+  `cat_in_N = "gaji"` next to an entry (same for `out_N`); the editor then
+  shows a **RECAP** panel with money in and out per month, newest first, and a
+  per-category breakdown under each month (biggest spending first, undated
+  entries under `no date`, uncategorised ones under `other`).
 - From an agent, the MCP tool `record_funds` adds the next `in_N` / `out_N`
-  cell (amount rounded to `decimals`, default 2), optionally with `memo`, and
-  returns the new `total_in`, `total_out` and `balance`. With no existing note
-  it creates a clean ledger (zero balance) titled `title` (default
-  `Cash Ledger`).
+  cell (amount rounded to `decimals`, default 2), optionally with `memo`,
+  `date` (default: today) and `category`, and returns the new `total_in`,
+  `total_out` and `balance`. With no existing note it creates a clean ledger
+  (zero balance) titled `title` (default `Cash Ledger`). `move_funds` tags both
+  sides with `date` (default: today) and category `transfer` unless one is
+  given.
 - To move money values into other notes with rounding intact, use the `[→]`
   transfer banner's `ROUND` stepper (or `record_funds` / `decimals` in MCP).
 - To **debit and credit** between ordinary data cells, pick `SEND` / `RECV` in
@@ -441,12 +456,15 @@ balance = round(total_in - total_out, 2)
    block: add `in_3 = 250000` for money coming in, or `out_3 = 45000` for money
    going out. `total_in`, `total_out` and `balance` recalculate automatically.
    From an agent, call `record_funds` with `direction` (`in`/`out`), `amount`,
-   and optional `title`, `decimals` (default 2), `memo`.
+   and optional `title`, `decimals` (default 2), `memo`, `date` (default:
+   today) and `category`.
 2. **Move money between wallets / ledgers.** From an agent, call `move_funds`
    with `from_title` (default `Cash Ledger`), `to_title` (created from the
-   ledger template if missing), `amount`, and optional `decimals` (default 2)
-   and `memo`. It records one `out_N` in the source and one `in_N` of the same
-   amount in the destination in one step, and returns both updated balances.
+   ledger template if missing), `amount`, and optional `decimals` (default 2),
+   `memo`, `date` (default: today) and `category` (default `transfer`). It
+   records one `out_N` in the source and one `in_N` of the same amount in the
+   destination in one step, tags both entries, and returns both updated
+   balances.
    Without an agent, do the same by hand: add `out_N = amount` to the source
    note and `in_N = amount` to the destination note.
 3. **Link another note to an amount (live path).** In the editor DATA readout
@@ -523,18 +541,21 @@ pixelflow-mcp --vault ~/SomeDir
 ```
 
 Tools: `list_notes`, `read_note`, `search_notes`, `get_backlinks`, `get_graph`,
-`get_data` (all evaluated cells, sources, transfers and errors; optional
-`title`), `set_data` (set `title` + `key` to a number or string, updating or
-adding the line in the data block), `transfer_data` (`from_title`, `from_key`,
+`get_data` (all evaluated cells, sources, transfers, errors, overspend
+`warnings` and per-month `recap`; optional `title`), `set_data` (set `title` +
+`key` to a number or string, updating or adding the line in the data block),
+`transfer_data` (`from_title`, `from_key`,
 `to_title`, optional `mode`: `link` default, `send`, or `receive`; `amount`,
 `to_key`, `overwrite`, `decimals`: `link` adds a live
 `key = [[from_title]]/from_key` path; `send`/`receive` debit the source cell and
 credit the destination cell; creating the note if missing),
 `record_funds` (`direction`: `in`/`out`, `amount`, optional `title`,
-`decimals`, `memo`: records a ledger entry and returns live totals),
-`move_funds` (`from_title`, `to_title`, `amount`, optional `decimals`, `memo`:
-moves money between two ledgers in one step, creating the destination if
-missing, and returns both balances), `create_note`, `append_note`,
+`decimals`, `memo`, `date` (default: today), `category`: records a ledger entry
+and returns live totals),
+`move_funds` (`from_title`, `to_title`, `amount`, optional `decimals`, `memo`,
+`date`, `category` (default `transfer`): moves money between two ledgers in one
+step, creating the destination if missing, and returns both balances),
+`create_note`, `append_note`,
 `update_note`, `delete_note` (moves to `<vault>/.trash/`, needs
 `confirm:true`), `list_folders`, `create_folder` (`name`, optional `parent`),
 `rename_folder` (`folder`, `new_name`), `delete_folder` (`folder`, needs
