@@ -2,7 +2,7 @@
 
 ![PIXELFLOW beta2.2](banner.png)
 
-**beta2.2-1**
+**beta2.2-2**
 
 Take notes and see how they connect. Pixelflow turns your Markdown notes into
 an interactive map. Your files stay on your computer.
@@ -56,11 +56,11 @@ The full reference (in English) follows below.
 ## Install (Arch Linux, pacman)
 
 PIXELFLOW is distributed as a prebuilt Arch Linux package (no source code).
-Download `pixelflow-beta2.2-1-x86_64.pkg.tar.zst` from
+Download `pixelflow-beta2.2-2-x86_64.pkg.tar.zst` from
 [Releases](https://github.com/amel111/pixelflow/releases), then install it:
 
 ```sh
-sudo pacman -U pixelflow-beta2.2-1-x86_64.pkg.tar.zst
+sudo pacman -U pixelflow-beta2.2-2-x86_64.pkg.tar.zst
 ```
 
 The package installs `pixelflow`, `pixelflow-mcp`, the desktop entry and the
@@ -77,23 +77,23 @@ PIXELFLOW_LAUNCHER=0 pixelflow   # skip the launcher
 
 ### Fedora (DNF, x86_64)
 
-Download `pixelflow-beta2.2-1-x86_64.rpm` from
+Download `pixelflow-beta2.2-2-x86_64.rpm` from
 [Releases](https://github.com/amel111/pixelflow/releases). The RPM is built
 for Fedora 43; install it with DNF to resolve desktop dependencies:
 
 ```sh
-sudo dnf install ./pixelflow-2.2.0~beta.1-1.x86_64.rpm
+sudo dnf install ./pixelflow-beta2.2-2-x86_64.rpm
 ```
 
 ### AppImage (x86_64 Linux)
 
-The same release also ships `pixelflow-beta2.2-1-x86_64.AppImage` — one
+The same release also ships `pixelflow-beta2.2-2-x86_64.AppImage` — one
 portable file for glibc 2.43 or newer, no installation or root needed:
 
 ```sh
-chmod +x pixelflow-beta2.2-1-x86_64.AppImage
-./pixelflow-beta2.2-1-x86_64.AppImage                # launcher (recents / new vault)
-./pixelflow-beta2.2-1-x86_64.AppImage ~/SomeFolder   # open a vault directly
+chmod +x pixelflow-beta2.2-2-x86_64.AppImage
+./pixelflow-beta2.2-2-x86_64.AppImage                # launcher (recents / new vault)
+./pixelflow-beta2.2-2-x86_64.AppImage ~/SomeFolder   # open a vault directly
 ```
 
 The AppImage contains `pixelflow`, `pixelflow-mcp`, the desktop entry, icons
@@ -109,9 +109,9 @@ The release notes list the SHA-256 for each download. Check the file you
 downloaded before installing:
 
 ```sh
-sha256sum pixelflow-beta2.2-1-x86_64.pkg.tar.zst
-sha256sum pixelflow-beta2.2-1-x86_64.rpm
-sha256sum pixelflow-beta2.2-1-x86_64.AppImage
+sha256sum pixelflow-beta2.2-2-x86_64.pkg.tar.zst
+sha256sum pixelflow-beta2.2-2-x86_64.rpm
+sha256sum pixelflow-beta2.2-2-x86_64.AppImage
 ```
 
 ### Uninstall
@@ -608,7 +608,7 @@ the arrangement into the canvas area above the DATA FEED strip:
 | Layout | Look |
 | --- | --- |
 | `RING` (default) | **Concentric orbits.** The most connected note stays at the centre, and the others move slowly along orbital tracks. Hover a note to hold it still or use **Pause** to stop motion. |
-| `GROUPS` | **Spaced topic clusters.** Each cluster has a coloured header and a grid of notes. Links between groups are brighter; hover or open a linked note to highlight its path and reveal the other note's title and group. |
+| `GROUPS` | **Spaced topic clusters.** Each cluster has a coloured header and a grid of notes. Links stay thin in busy views. With **Link labels** enabled, hover or open a note to see its relationship labels in the overview. Cross-group links also highlight the other note's title and group. |
 | `MIND MAP` | **Left and right branches.** A central note anchors the map; when there are several topic groups, the vault name anchors their branches. Main relationships use curved lines, while cross-links stay visible at lower contrast. Use this view to explore related ideas. |
 | `FLOWCHART` | **Top-to-bottom stages.** Directed links guide the rows. Long sequences continue in neighbouring columns, and links that skip stages or loop back use the open space beside the columns. Use this view for sequences and data dependencies. |
 
@@ -836,7 +836,7 @@ counts, parse errors and the app version + release tag
 (`format: md-v1`). Every line is OK / WARN / FAIL with a concrete fix hint:
 
 ```
-PIXELFLOW doctor  ·  beta2.2 (beta2.2-1)  ·  format md-v1
+PIXELFLOW doctor  ·  beta2.2 (beta2.2-2)  ·  format md-v1
 vault    /home/you/PixelflowVault
 7 checks · 1 warning
   OK   vault readable        12 notes, 20 links, 3 data values, 0 parse errors
@@ -977,6 +977,13 @@ Example MCP client config (OpenCode):
 
 ## CHANGELOG
 
+### beta2.2-2
+
+- **Groups** — thinner links in busy overviews, readable headers, and
+  relationship labels shown on hover or selection instead of all at once.
+- **Vault switching** — the sidebar no longer shows stale folders from the
+  previous vault after creating or opening another one.
+
 ### beta2.2-1
 
 - **Launcher** — separate, editable Basic and Data demos.
@@ -1075,6 +1082,8 @@ Example MCP client config (OpenCode):
 
 - **Arch package, Fedora RPM, or AppImage**: pick the format for your system.
   Vaults and settings (`~/.config/pixelflow/`) are shared.
+- **beta2.2-1 → beta2.2-2**: install the updated package or replace the AppImage.
+  No vault migration is required.
 - **beta2.1-1 → beta2.2-1**: no manual migration. Open your vault as usual.
 - **beta2.0-7 → beta2.1-1**: no manual steps. Existing notes open in Markdown
   preview by default; click `EDIT SOURCE` to edit. New notes open in the
