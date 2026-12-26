@@ -85,6 +85,16 @@ for Fedora 43; install it with DNF to resolve desktop dependencies:
 sudo dnf install ./pixelflow-beta2.5-2-x86_64.rpm
 ```
 
+### Debian 12 (amd64)
+
+If your download is the Debian `.deb`, install it with APT so it can resolve
+runtime dependencies:
+
+```sh
+sudo apt install ./pixelflow-beta2.5-2-amd64.deb
+pixelflow
+```
+
 ### AppImage (x86_64 Linux)
 
 The same release also ships `pixelflow-beta2.5-2-x86_64.AppImage` — one
@@ -111,6 +121,7 @@ downloaded before installing:
 ```sh
 sha256sum pixelflow-beta2.5-2-x86_64.pkg.tar.zst
 sha256sum pixelflow-beta2.5-2-x86_64.rpm
+sha256sum pixelflow-beta2.5-2-amd64.deb
 sha256sum pixelflow-beta2.5-2-x86_64.AppImage
 ```
 
@@ -128,6 +139,12 @@ sudo pacman -R pixelflow
 
 ```sh
 sudo dnf remove pixelflow
+```
+
+**Debian (`.deb`)**
+
+```sh
+sudo apt remove pixelflow
 ```
 
 **AppImage**
