@@ -1,11 +1,21 @@
 # PIXELFLOW
 
-![PIXELFLOW beta2.1](banner.png)
+![PIXELFLOW beta2.2](banner.png)
 
-**beta2.1-1**
+**beta2.2-1**
 
-A local-first note graph that moves like a training run. Obsidian-style markdown
-vault, wiki links, note editor, and a living graph made of crisp square pixels.
+Take notes and see how they connect. Pixelflow turns your Markdown notes into
+an interactive map. Your files stay on your computer.
+
+**Try it in a minute:** Open Pixelflow and choose **Try Demo**. In **Trip Plan**,
+click **Packing List** and watch its square light up. Then click **Edit Source**
+to add an item. Changes stay in the **Demo vault**. When you're ready to use
+your own notes, click **Create My Vault** or **Open My Vault** above the map.
+
+**Practice with numbers:** Choose **Try Data Demo** on the launcher or above
+the basic demo's map. Practice a formula and a rounded **LINK**, then **SEND**
+to an existing value and **RECV** into a new value. The two demos keep separate
+notes and progress.
 
 ## Quick start
 
@@ -35,8 +45,8 @@ database.
   SETTINGS → BACKUP & HISTORY) to check the vault, settings, socket, MCP,
   backups, and the data-format marker.
 - **Backup**: automatic daily backup to `~/PixelflowBackups` (change it in
-  SETTINGS → BACKUP & HISTORY). Restore through FILES → RESTORE BACKUP;
-  version history for each note is in the editor's HISTORY button.
+  SETTINGS → BACKUP & HISTORY). Restore through **Vault menu → Restore Backup**.
+  To see previous versions of a note, open **Details → History**.
 - **Migrating from an old version**: no special steps — open the vault as
   usual; the markdown format does not change and automatic backups start
   right away.
@@ -46,11 +56,11 @@ The full reference (in English) follows below.
 ## Install (Arch Linux, pacman)
 
 PIXELFLOW is distributed as a prebuilt Arch Linux package (no source code).
-Download `pixelflow-beta2.1-1-x86_64.pkg.tar.zst` from
+Download `pixelflow-beta2.2-1-x86_64.pkg.tar.zst` from
 [Releases](https://github.com/amel111/pixelflow/releases), then install it:
 
 ```sh
-sudo pacman -U pixelflow-beta2.1-1-x86_64.pkg.tar.zst
+sudo pacman -U pixelflow-beta2.2-1-x86_64.pkg.tar.zst
 ```
 
 The package installs `pixelflow`, `pixelflow-mcp`, the desktop entry and the
@@ -65,15 +75,25 @@ pixelflow ~/SomeFolder/Note.md   # opens the note in Markdown preview
 PIXELFLOW_LAUNCHER=0 pixelflow   # skip the launcher
 ```
 
-### AppImage (any glibc Linux)
+### Fedora (DNF, x86_64)
 
-The same release also ships `pixelflow-beta2.1-1-x86_64.AppImage` — one
-portable file, no installation or root needed:
+Download `pixelflow-beta2.2-1-x86_64.rpm` from
+[Releases](https://github.com/amel111/pixelflow/releases). The RPM is built
+for Fedora 43; install it with DNF to resolve desktop dependencies:
 
 ```sh
-chmod +x pixelflow-beta2.1-1-x86_64.AppImage
-./pixelflow-beta2.1-1-x86_64.AppImage                # launcher (recents / new vault)
-./pixelflow-beta2.1-1-x86_64.AppImage ~/SomeFolder   # open a vault directly
+sudo dnf install ./pixelflow-2.2.0~beta.1-1.x86_64.rpm
+```
+
+### AppImage (x86_64 Linux)
+
+The same release also ships `pixelflow-beta2.2-1-x86_64.AppImage` — one
+portable file for glibc 2.43 or newer, no installation or root needed:
+
+```sh
+chmod +x pixelflow-beta2.2-1-x86_64.AppImage
+./pixelflow-beta2.2-1-x86_64.AppImage                # launcher (recents / new vault)
+./pixelflow-beta2.2-1-x86_64.AppImage ~/SomeFolder   # open a vault directly
 ```
 
 The AppImage contains `pixelflow`, `pixelflow-mcp`, the desktop entry, icons
@@ -85,26 +105,21 @@ file; to remove it, simply delete it.
 
 ### Verify the download (SHA-256)
 
-Every release lists the SHA-256 of the `.pkg.tar.zst` and the `.AppImage` in
-the release notes. Check the file before installing:
+The release notes list the SHA-256 for each download. Check the file you
+downloaded before installing:
 
 ```sh
-sha256sum pixelflow-beta2.1-1-x86_64.pkg.tar.zst
-sha256sum pixelflow-beta2.1-1-x86_64.AppImage
-# both must match the sha256 printed on the release page
+sha256sum pixelflow-beta2.2-1-x86_64.pkg.tar.zst
+sha256sum pixelflow-beta2.2-1-x86_64.rpm
+sha256sum pixelflow-beta2.2-1-x86_64.AppImage
 ```
-
-### PKGBUILD / AUR
-
-The Arch package is built from `packaging/PKGBUILD` in the source repository
-(`pkgver=beta2.1`, `pkgrel=1`) and reuses the release binary. It is not
-published to the AUR; build locally with `packaging/build.sh` or install the
-prebuilt package from Releases.
 
 ### Uninstall
 
 ```sh
 sudo pacman -Rns pixelflow
+# Fedora:
+sudo dnf remove pixelflow
 ```
 
 This removes the binaries, desktop entry, icons and packaged README. Your
@@ -121,36 +136,40 @@ detail card for the selected vault with note/folder counts, last opened and
 modified age.
 
 - **Keyboard**: `↑`/`↓` select, `Enter` open, `N` new vault, `O` open vault,
-  `S` create sample vault, `Delete` remove the selected recent, `/` focus the
+  `S` try the demo, `Delete` remove the selected recent, `/` focus the
   filter, `Ctrl+,` settings, `Ctrl+Q` quit. `Esc` clears the filter.
-- **Actions**: `NEW VAULT...` asks for a name (default
-  `~/PixelflowVaults/<name>`) and creates the folder with starter notes;
-  `OPEN VAULT...` accepts a folder or a `.md` file; `CREATE SAMPLE VAULT` builds a
-  small demo vault (`~/PixelflowVaults/Pixelflow Sample`) with data, links and
-  ledgers. Drop a folder onto the launcher, or drop a `.md` file onto the app.
+- **Actions**: **New Vault** asks for a name (default
+  `~/PixelflowVaults/<name>`). Start with an empty vault, choose **Starter notes**,
+  or pick a template. In an empty vault, click **Create Your First Note**.
+  **Open Folder or Note** accepts a folder or a `.md` file. **Try Demo** opens
+  four linked notes with a packing list and a budget that updates when you
+  change a cost. Drop a folder or a `.md` file onto the app to open it.
 - **Recents**: click a row to select, double-click or `Enter` to open, `×` or
   `Delete` removes it from recents (the folder on disk is untouched). Missing
   folders are shown but need removing before opening.
-- **First run**: with no vault yet, a prompt offers to create
-  `~/PixelflowVault` (or pick another folder, or create the sample vault).
+- **First run**: try the demo, create a vault, or open your own folder or note.
 - The launcher is on by default (`SHOW LAUNCHER ON STARTUP` in settings);
   `PIXELFLOW_LAUNCHER=1` / `0` overrides it for one run. A folder argument on
-  the command line always opens that vault directly. The `FILES` menu has
+  the command line always opens that vault directly. The **Vault menu** has
   `◂ LAUNCHER / CHANGE VAULT` to return to the home screen or switch vaults;
   the control socket and MCP server stay alive while the launcher is showing
   (`status` reports `"mode":"launcher"`, `open_vault` enters a vault).
 
 ## Opening and previewing Markdown
 
-Open a `.md` file from `OPEN VAULT...`, drag it onto the app, or pass its path
+Open a `.md` file from **Open Folder or Note**, drag it onto the app, or pass its path
 on the command line. If PIXELFLOW is installed with its desktop entry, it also
 appears as an **Open With** option in the file manager. A note in a known vault
 opens in that vault; otherwise PIXELFLOW uses the file's containing folder as
 the vault. The note opens in place.
 
-Existing notes open in Markdown preview. Click `EDIT SOURCE` to edit the
-Markdown, or `PREVIEW` to go back. New notes open in the source editor so you
-can start typing right away. The preview renders headings, emphasis, lists,
+Existing notes open in Markdown preview. Click **Edit Source** to edit the
+Markdown, or **Preview** to go back. New notes open in the source editor so you
+can start typing right away. The note shows **Saving…** while changes are
+pending and **Saved** once they're on disk. If a save fails, your edits stay in
+the editor: fix the cause and click **Retry Save**. **Details** holds links,
+backlinks, history, and any data, tasks, or transactions in the note. The
+preview renders headings, emphasis, lists,
 blockquotes, inline and fenced code, and links to web pages or notes in the
 same vault. It also supports `[[wiki links]]` and leaves the source unchanged.
 
@@ -224,16 +243,18 @@ return each link's label.
 
 ## Focus view
 
-Click any node to focus its neighbourhood instead of the whole map:
+Clicking a node opens the note and softly dims unrelated nodes. All notes
+remain visible and clickable. To show only the neighbourhood, open a note
+and choose **Graph Options → Focus on Selected Note**:
 
 - A small panel under the graph header shows the focused note, `HOPS` with
   `1`, `2` and `3` buttons (direct neighbours up to three links away), and two
   filter rows: `LABEL` (only follow links with that label, or `ALL`) and
   `FOLDER` (only notes in that folder, or `ALL`). Each row has `◂` / `▸`
   steppers.
-- `CLEAR` (or `Esc`) returns to the full map. Clicking another node moves the
-  focus; opening a note from outside the focus leaves the focus so the note
-  is always visible.
+- **Graph Options → Show All Notes**, `CLEAR`, or `Esc` returns to the full
+  map. While Focus View is active, clicking another node moves the focus;
+  opening a note from outside the focus leaves it so the note is visible.
 - Large vaults with hundreds of links stay readable because only the
   neighbourhood is drawn and framed.
 
@@ -280,7 +301,7 @@ typing a phrase finds the note and shows the matching lines (with line
 numbers) under the title; click a match to open the note. `Esc` clears the
 search.
 
-The `CHECK` button switches the sidebar list to a health view:
+Choose **Check note links** from the **Vault menu** to see:
 
 - **ORPHAN NOTES** — notes that nothing links to (and that link to nothing),
   click one to open it.
@@ -407,7 +428,7 @@ shopping_1 = receive([[BRIMO]]/saldo, 20000)
 
 In the app:
 
-- Editor shows a **DATA** readout above the note body, with `← Note/key` paths
+- Open **Details** for the **DATA** readout, with `← Note/key` paths
   for remote cells and orange errors.
 - Graph nodes with data always show their name plus up to two `key value`
   tags (four when focused); changed values flash hot with a small border.
@@ -448,24 +469,24 @@ In the app:
 
 ## File manager
 
-The sidebar (`FILES`, 284 px) is a folder tree for your vault:
+The sidebar shows your notes and folders. **Search Notes** searches the vault,
+and **New Note** opens a new note in the selected folder, ready to type.
 
-- **FILES menu**: click the `FILES` header (it highlights and shows `▾`) to open
+- **Vault menu**: click **Vault menu** to see
   the vault menu: current vault name and path, `NEW VAULT...` (name + folder,
-  defaults to `~/PixelflowVaults/<name>`; creates the folder and starter notes),
-  `OPEN VAULT...` (existing folder path), `RECENT VAULTS` (up to five, current
+  defaults to `~/PixelflowVaults/<name>`; choose an empty vault, starter notes, or a template),
+  **Open Folder or Note**, `RECENT VAULTS` (up to five, current
   marked `●`, stored in `vaults.json` beside the settings file), `REVEAL FOLDER`
   (opens the vault folder in the file manager) and `RESCAN VAULT`. Outside click
   or `Esc` closes it. Switching vault resets the editor, search, transfer, data
   history and camera, and the last vault reopens on next launch when no folder
-  argument is given. `NOTE+` and `DIR+` still work as before.
+  argument is given.
 - **Tree**: `VAULT` is the root row, then folders first (nested, with a note
   count for each folder and its subfolders) followed by notes at each level.
   Click a folder to select it; click it again (or its chevron) to collapse /
   expand. Collapsed folders hide their children but keep their counts.
-- **Header chips**: `NOTE+` creates `Untitled N.md` immediately inside the
-  selected folder and opens it; `DIR+` opens the inline prompt to create a
-  folder there (click again or `Esc` to cancel).
+- **New folders**: choose **New folder** from the **Vault menu** to create a
+  folder inside the selected folder.
 - **Inline prompts** (appear under the search field): new folder, rename note
   or folder, and delete confirmation. `Enter` or the button commits, `Esc` or
   `CANCEL` closes. A failure (empty name, duplicate note title, unsafe folder
@@ -514,17 +535,18 @@ saved to `~/.config/pixelflow/settings.json` (override the file with
   default 1×) and **particle trail** (fading tail on/off, default on).
 - **CANVAS** — grid dots, bottom-right key hints, editor overlay width
   (32–52% of the window, clamped 380–640 px).
-- **LAYOUT** — how note blocks are arranged on the canvas (`RING` default,
-  `GROUPS`, `MIND MAP`, `FLOWCHART`), grouping toggle (`SHOW GROUPS`) with
+- **LAYOUT** — choose an **Arrangement** by clicking its diagram preview
+  (`RING` default, `GROUPS`, `MIND MAP`, `FLOWCHART`). **Groups and Links**
+  contains the grouping toggle (`SHOW GROUPS`) with
   `GROUP MODE` chips (`SMART` default / `FOLDERS` / `AUTO`), and **group title
   size** (0.5–1.8×, default **0.78** so group headers are quieter than before;
   it scales the header name and count lettering).
 - **BLOCKS** — how note blocks are drawn on the graph canvas (`PIXEL` default
-  = plain square blocks, `RING`, `ORB`, `SPIRAL`, `CLOUD`, `STAR` = data-driven
-  particle shapes) with a live `NOTE / LINKED / HUB` preview, **block size**
+  = plain square blocks, `CIRCLE` = solid round blocks)
+  with a live `NOTE / LINKED / HUB` preview, **block size**
   (0.6–1.8×), **block color** (preset swatches `BONE` default `#e6e2d9`,
   `WHITE`, `LAVA`, `AMBER`, `ROSE`, `MINT`, `OCEAN`, `VIOLET`, `PINK` plus a
-  full colour picker and `RESET COLOR`; applies to `PIXEL` square blocks), the
+  full colour picker and `RESET COLOR`; applies to `PIXEL` and `CIRCLE`), the
   block particle palette (`LAVA`, `ROSE`, `OCEAN`, `AURORA`, `MONO`), and
   **path size** (0.5–2.0×) for links, tethers, packets and arrows.
 - **DATA** — auto-open the bottom DATA FEED strip, default rounding for
@@ -576,41 +598,26 @@ app keeps its orange/bone theme.
 
 ### Graph layout & block styles
 
+Use **Fit** to frame the graph, **Pause** to pause the flow, or **Data Feed**
+to show live values. **Graph Options** opens layout settings and lets you
+toggle link labels and topic groups.
+
 `LAYOUT` picks how note blocks are arranged on the canvas, and the camera fits
 the arrangement into the canvas area above the DATA FEED strip:
 
 | Layout | Look |
 | --- | --- |
-| `RING` (default) | all blocks sit on **one neat, tight ring**: the
-blocks themselves (not a drawn ring around a node) sit on a circle, spaced
-proportionally to their width with a small gap, ordered so linked notes are
-near each other. The radius grows just enough that no two blocks overlap, and
-the simulation stays cold so the ring never drifts. With the DATA FEED strip
-open the ring is centred above the strip. Labels stay quiet at normal zoom
-(hover / selected notes show full labels and value tags; hubs show their
-title) so tags never pile up on the ring. Group colours still tint edges and
-member corner marks. |
-| `GROUPS` | **square mapping**: groups are cells in a balanced outer grid,
-each with a coloured header (chip, name, count) above it. Inside a cell the hub
-sits in the centre and members fill concentric square slots ordered by degree.
-Faint tethers run from the hub to members alongside the real wiki links. |
-| `MIND MAP` | **flower mind map**: each group is a flower — the hub sits in the
-middle, its link tree fans out around it in a neat spiral, and a header chip
-sits above the hub. Flowers ring the central root card on an ellipse that grows
-until nothing collides. Plain wiki links stay quiet; only the tree edges from
-the hub are drawn, with small arrowheads. Without groups it falls back to a
-radial mind map. |
-| `FLOWCHART` | **trunk flow**: the root card sits on top with a central trunk
-dropping down through the groups. Groups become vertical columns left and right
-of the trunk (up to three columns in one row, more wrap into two balanced rows),
-each with a header chip, the hub at the top and its link tree stacked below as
-a compact grid. Tree links are routed as orthogonal buses along the trunk with
-small arrowheads. |
+| `RING` (default) | **Concentric orbits.** The most connected note stays at the centre, and the others move slowly along orbital tracks. Hover a note to hold it still or use **Pause** to stop motion. |
+| `GROUPS` | **Spaced topic clusters.** Each cluster has a coloured header and a grid of notes. Links between groups are brighter; hover or open a linked note to highlight its path and reveal the other note's title and group. |
+| `MIND MAP` | **Left and right branches.** A central note anchors the map; when there are several topic groups, the vault name anchors their branches. Main relationships use curved lines, while cross-links stay visible at lower contrast. Use this view to explore related ideas. |
+| `FLOWCHART` | **Top-to-bottom stages.** Directed links guide the rows. Long sequences continue in neighbouring columns, and links that skip stages or loop back use the open space beside the columns. Use this view for sequences and data dependencies. |
 
 `BLOCKS` picks how each note block is drawn. `PIXEL` is the default square
-block. `RING`, `ORB`, `SPIRAL`, `CLOUD` and `STAR` are crisp square-particle
-shapes on the black canvas with no glow or haze. **Every particle is a real
-datum of that note** — nothing decorative:
+block. `CIRCLE` draws a solid, flat circle using the selected block colour.
+Both work with any graph layout, including `RING`, which moves the nodes along orbital tracks.
+
+Older saved particle styles, including `ring`, still render as before.
+**Every particle in those styles is a real datum of that note**:
 
 - one particle per link, grouped around the connected note (data lanes in the
   bright core colour, plain links in the body colour);
@@ -767,8 +774,7 @@ balance = round(total_in - total_out, 2)
 
 ## Backup & restore
 
-The FILES menu has two vault-level actions (and they never touch the real
-vault when you point at a copy):
+The **Vault menu** has two backup actions:
 
 - **BACKUP VAULT (.zip)** — writes a portable `.zip` of the open vault to
   `~/PixelflowBackups/<vault>-<timestamp>.zip` (override the folder with
@@ -802,8 +808,8 @@ zip), and restoring always verifies before touching the folder.
 ### Note history & trash (new in beta2.0-7)
 
 - Every save keeps the previous version under `<vault>/.history/<Note>/<unix>.md`
-  (throttled to one snapshot per 5 minutes while typing). Open a note and press
-  the `HISTORY` button in the editor to list, preview and restore versions.
+  (throttled to one snapshot per 5 minutes while typing). Open a note and choose
+  **Details → History** to list, preview and restore versions.
 - Deleted notes move to `<vault>/.trash/` and are pruned after
   `TRASH DAYS` (default 30). Both folders are skipped by backups, search and
   the graph.
@@ -830,7 +836,7 @@ counts, parse errors and the app version + release tag
 (`format: md-v1`). Every line is OK / WARN / FAIL with a concrete fix hint:
 
 ```
-PIXELFLOW doctor  ·  beta2.1 (beta2.1-1)  ·  format md-v1
+PIXELFLOW doctor  ·  beta2.2 (beta2.2-1)  ·  format md-v1
 vault    /home/you/PixelflowVault
 7 checks · 1 warning
   OK   vault readable        12 notes, 20 links, 3 data values, 0 parse errors
@@ -971,6 +977,18 @@ Example MCP client config (OpenCode):
 
 ## CHANGELOG
 
+### beta2.2-1
+
+- **Launcher** — separate, editable Basic and Data demos.
+- **Groups** — more room between clusters and clearer cross-group links.
+  Hover a linked note to reveal the other note's title and group.
+- **Ring** — notes orbit a central hub; Pause stops the motion.
+- **Flowchart** — directed stages with continuation columns for long sequences.
+- **Blocks** — solid Circle joins Pixel in Settings. Existing particle styles
+  stay available.
+- **Distribution** — Fedora 43 x86_64 RPM, alongside the Arch package and
+  portable AppImage.
+
 ### beta2.1-1
 
 - **Open `.md` files directly** — from `OPEN VAULT...`, by dragging a `.md`
@@ -1055,9 +1073,9 @@ Example MCP client config (OpenCode):
 
 ## Upgrading
 
-- **Arch package or AppImage**: both formats contain the same beta2.1-1
-  build; pick whichever suits your system. Vaults and settings are shared
-  (`~/.config/pixelflow/`), so you can switch between them freely.
+- **Arch package, Fedora RPM, or AppImage**: pick the format for your system.
+  Vaults and settings (`~/.config/pixelflow/`) are shared.
+- **beta2.1-1 → beta2.2-1**: no manual migration. Open your vault as usual.
 - **beta2.0-7 → beta2.1-1**: no manual steps. Existing notes open in Markdown
   preview by default; click `EDIT SOURCE` to edit. New notes open in the
   source editor. You can open a `.md` file directly from `OPEN VAULT...`, the
