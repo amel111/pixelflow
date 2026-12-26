@@ -2,7 +2,7 @@
 
 ![PIXELFLOW](banner.png)
 
-**beta2.4-2**
+**beta2.5-1**
 
 Take notes and see how they connect. Pixelflow turns your Markdown notes into
 an interactive map. Your files stay on your computer.
@@ -56,11 +56,11 @@ The full reference (in English) follows below.
 ## Install (Arch Linux, pacman)
 
 PIXELFLOW is distributed as a prebuilt Arch Linux package (no source code).
-Download `pixelflow-beta2.4-2-x86_64.pkg.tar.zst` from
+Download `pixelflow-beta2.5-1-x86_64.pkg.tar.zst` from
 [Releases](https://github.com/amel111/pixelflow/releases), then install it:
 
 ```sh
-sudo pacman -U pixelflow-beta2.4-2-x86_64.pkg.tar.zst
+sudo pacman -U pixelflow-beta2.5-1-x86_64.pkg.tar.zst
 ```
 
 The package installs `pixelflow`, `pixelflow-mcp`, the desktop entry and the
@@ -77,23 +77,23 @@ PIXELFLOW_LAUNCHER=0 pixelflow   # skip the launcher
 
 ### Fedora (DNF, x86_64)
 
-Download `pixelflow-beta2.4-2-x86_64.rpm` from
+Download `pixelflow-beta2.5-1-x86_64.rpm` from
 [Releases](https://github.com/amel111/pixelflow/releases). The RPM is built
 for Fedora 43; install it with DNF to resolve desktop dependencies:
 
 ```sh
-sudo dnf install ./pixelflow-beta2.4-2-x86_64.rpm
+sudo dnf install ./pixelflow-beta2.5-1-x86_64.rpm
 ```
 
 ### AppImage (x86_64 Linux)
 
-The same release also ships `pixelflow-beta2.4-2-x86_64.AppImage` — one
+The same release also ships `pixelflow-beta2.5-1-x86_64.AppImage` — one
 portable file for glibc 2.43 or newer, no installation or root needed:
 
 ```sh
-chmod +x pixelflow-beta2.4-2-x86_64.AppImage
-./pixelflow-beta2.4-2-x86_64.AppImage                # launcher (recents / new vault)
-./pixelflow-beta2.4-2-x86_64.AppImage ~/SomeFolder   # open a vault directly
+chmod +x pixelflow-beta2.5-1-x86_64.AppImage
+./pixelflow-beta2.5-1-x86_64.AppImage                # launcher (recents / new vault)
+./pixelflow-beta2.5-1-x86_64.AppImage ~/SomeFolder   # open a vault directly
 ```
 
 The AppImage contains `pixelflow`, `pixelflow-mcp`, the desktop entry, icons
@@ -109,9 +109,9 @@ The release notes list the SHA-256 for each download. Check the file you
 downloaded before installing:
 
 ```sh
-sha256sum pixelflow-beta2.4-2-x86_64.pkg.tar.zst
-sha256sum pixelflow-beta2.4-2-x86_64.rpm
-sha256sum pixelflow-beta2.4-2-x86_64.AppImage
+sha256sum pixelflow-beta2.5-1-x86_64.pkg.tar.zst
+sha256sum pixelflow-beta2.5-1-x86_64.rpm
+sha256sum pixelflow-beta2.5-1-x86_64.AppImage
 ```
 
 ### Uninstall
@@ -132,7 +132,7 @@ sudo dnf remove pixelflow
 
 **AppImage**
 
-Delete `pixelflow-beta2.4-2-x86_64.AppImage` from the folder where you saved
+Delete `pixelflow-beta2.5-1-x86_64.AppImage` from the folder where you saved
 it. No administrator access is needed. If you used an AppImage manager to add
 Pixelflow to your application menu, remove that integration through the same
 manager.
@@ -166,6 +166,10 @@ modified age.
   `Delete` removes it from recents (the folder on disk is untouched). Missing
   folders are shown but need removing before opening.
 - **First run**: try the demo, create a vault, or open your own folder or note.
+- **Updates**: the launcher checks the public Pixelflow release on GitHub
+  once per app session. If a newer build is available, **Update available**
+  opens its release notes and downloads in your browser. The check sends no
+  vault data, works in the background, and does not install anything.
 - The launcher is on by default (`SHOW LAUNCHER ON STARTUP` in settings);
   `PIXELFLOW_LAUNCHER=1` / `0` overrides it for one run. A folder argument on
   the command line always opens that vault directly. The **Vault menu** has
@@ -865,7 +869,7 @@ counts, parse errors and the app version + release tag
 (`format: md-v1`). Every line is OK / WARN / FAIL with a concrete fix hint:
 
 ```
-PIXELFLOW doctor  ·  beta2.4 (beta2.4-2)  ·  format md-v1
+PIXELFLOW doctor  ·  beta2.5 (beta2.5-1)  ·  format md-v1
 vault    /home/you/PixelflowVault
 7 checks · 1 warning
   OK   vault readable        12 notes, 20 links, 3 data values, 0 parse errors
@@ -1007,6 +1011,10 @@ Example MCP client config (OpenCode):
 
 ## CHANGELOG
 
+### beta2.5-1
+
+- **Launcher updates** — a small announcement links to the latest GitHub release when a newer Pixelflow build is available.
+
 ### beta2.4-2
 
 - **Graph hover** — direct linked note titles appear in every layout, with cross-group names, collision-aware placement and a numbered overflow list. Hover takes precedence over the open note.
@@ -1136,6 +1144,7 @@ Example MCP client config (OpenCode):
 
 - **Arch package, Fedora RPM, or AppImage**: pick the format for your system.
   Vaults and settings (`~/.config/pixelflow/`) are shared.
+- **beta2.4-2 → beta2.5-1**: install the updated package or replace the AppImage. No vault migration is required.
 - **beta2.4-1 → beta2.4-2**: install the updated package or replace the AppImage. No vault migration is required.
 - **beta2.3-1 → beta2.4-1**: install the updated package or replace the AppImage.
   No vault migration is required.
