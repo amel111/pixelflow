@@ -7,38 +7,41 @@
 A local-first note graph that moves like a training run. Obsidian-style markdown
 vault, wiki links, note editor, and a living graph made of crisp square pixels.
 
-## Mulai cepat (Bahasa Indonesia)
+## Quick start
 
-PIXELFLOW adalah catatan markdown biasa yang hidup sebagai graf. Semuanya
-lokal: catatan adalah file `.md` di folder vault, tidak ada server dan tidak
-ada database tersembunyi.
+PIXELFLOW is plain markdown notes that come alive as a graph. Everything is
+local: notes are `.md` files in a vault folder, with no server and no hidden
+database.
 
-- **Buat vault**: jalankan `pixelflow` → `NEW VAULT...` → pilih contoh lengkap
-  (*contoh lengkap*: coding, second brain, planning, cerita, finansial) atau
-  kerangka singkat. Semua catatan tetap file markdown biasa.
-- **Tautkan catatan**: tulis `[[Nama Catatan]]`; tambahkan label relasi dengan
-  `- memanggil:: [[Endpoint]]`. Garis di kanvas hanya muncul untuk tautan nyata.
-- **Data live**: di dalam catatan, tulis blok ` ```data ` berisi `key = nilai`.
-  Angka bisa dihitung (`total = a + b`, `sum_keys("in_")`, `round(x, 1)`).
-- **Task**: `task_1`, `status_1`, `due_1` di blok data; panel TASKS di editor
-  merangkumnya. **Transaksi**: `in_1 = 50000` / `out_1 = 20000` + `date_`, 
-  `cat_`, `memo_` — total masuk/keluar dihitung otomatis.
-- **Pintasan**: tekan `?` atau `F1` di dalam aplikasi untuk daftar lengkap
-  (`Ctrl+K` cari perintah/catatan, `C` rantai, `F` fokus, `D` data feed,
-  `Space` jeda, `Ctrl+,` settings).
-- **Pengingat task**: task terbuka yang `due_`-nya hari ini atau lewat
-  muncul di strip sidebar (`! N overdue · TASKS`) dan sebagai toast saat
-  aplikasi dibuka; klik strip untuk membuka catatannya.
-- **Diagnosa**: jalankan `pixelflow doctor` (atau `RUN DOCTOR` di
-  SETTINGS → BACKUP & HISTORY) untuk memeriksa vault, settings, socket, MCP,
-  backup, dan penanda versi format data.
-- **Backup**: otomatis harian ke `~/PixelflowBackups` (diubah di
-  SETTINGS → BACKUP & HISTORY). Pulihkan lewat FILES → RESTORE BACKUP;
-  riwayat versi tiap catatan ada di tombol HISTORY editor.
-- **Migrasi dari versi lama**: tidak perlu langkah khusus — buka vault seperti
-  biasa; format markdown tidak berubah dan backup otomatis langsung aktif.
+- **Create a vault**: run `pixelflow` → `NEW VAULT...` → pick a full sample
+  (*full sample*: coding, second brain, planning, story, finance) or a short
+  skeleton. Every note stays a plain markdown file.
+- **Link notes**: write `[[Note Name]]`; add a relation label with
+  `- calls:: [[Endpoint]]`. Lines on the canvas only appear for real links.
+- **Live data**: inside a note, write a ` ```data ` block containing
+  `key = value`. Numbers can be calculated (`total = a + b`,
+  `sum_keys("in_")`, `round(x, 1)`).
+- **Tasks**: `task_1`, `status_1`, `due_1` in a data block; the TASKS panel in
+  the editor summarizes them. **Transactions**: `in_1 = 50000` /
+  `out_1 = 20000` plus `date_`, `cat_`, `memo_` — totals in/out are
+  calculated automatically.
+- **Shortcuts**: press `?` or `F1` inside the app for the full list
+  (`Ctrl+K` search commands/notes, `C` chain, `F` focus, `D` data feed,
+  `Space` pause, `Ctrl+,` settings).
+- **Task reminders**: open tasks whose `due_` is today or past appear in the
+  sidebar strip (`! N overdue · TASKS`) and as a toast when the app opens;
+  click the strip to open the note.
+- **Diagnose**: run `pixelflow doctor` (or `RUN DOCTOR` in
+  SETTINGS → BACKUP & HISTORY) to check the vault, settings, socket, MCP,
+  backups, and the data-format marker.
+- **Backup**: automatic daily backup to `~/PixelflowBackups` (change it in
+  SETTINGS → BACKUP & HISTORY). Restore through FILES → RESTORE BACKUP;
+  version history for each note is in the editor's HISTORY button.
+- **Migrating from an old version**: no special steps — open the vault as
+  usual; the markdown format does not change and automatic backups start
+  right away.
 
-Panduan lengkap (bahasa Inggris) ada di bawah.
+The full reference (in English) follows below.
 
 ## Install (Arch Linux, pacman)
 
@@ -244,10 +247,10 @@ the focused/edited note:
 | Template | Notes it writes |
 | --- | --- |
 | `CODING` | `Service`, `Endpoint`, `Database` — a service calls its endpoint and stores to its database, with labelled links and starter data |
-| `SECOND BRAIN` | `Ide`, `Sumber`, `Rangkuman` — an idea comes from a source and is tidied in a summary |
-| `PLANNING` | `Task`, `Status`, `Penghambat` — tasks with `status_N`, `due_N`, `blocker_N`, plus a status note and a blocker note |
-| `CERITA` | `Tokoh`, `Lokasi`, `Bab` — character, place and chapter notes linked together |
-| `FINANSIAL` | `Dompet`, `Jatah`, `Buku Kas` — wallet, budget split and cash book with `in_`/`out_` totals |
+| `SECOND BRAIN` | `Idea`, `Source`, `Summary` — an idea comes from a source and is tidied in a summary |
+| `PLANNING` | `Task`, `Status`, `Blockers` — tasks with `status_N`, `due_N`, `blocker_N`, plus a status note and a blockers note |
+| `STORY` (`cerita`) | `Character`, `Setting`, `Chapter` — character, place and chapter notes linked together |
+| `FINANCE` (`finansial`) | `Wallet`, `Budget`, `Cash Book` — wallet, budget split and cash book with `in_`/`out_` totals |
 
 Applying a template writes ordinary `.md` notes and never overwrites an
 existing file. From an agent, `list_templates` lists the templates,
@@ -366,11 +369,11 @@ the source without changing it. To actually **move** value, use one of the two
 movement calls, so the source balance goes down and the destination goes up:
 
 ```data
-# in the source note (BRIMO): debits saldo, credits Jatah/makan
-send_1 = send(saldo, 120000, [[Jatah]]/makan)
+# in the source note (BRIMO): debits saldo, credits Budget/food
+send_1 = send(saldo, 120000, [[Budget]]/food)
 
-# in the destination note (Belanja): pulls from BRIMO, debiting its saldo
-belanja_1 = receive([[BRIMO]]/saldo, 20000)
+# in the destination note (Shopping): pulls from BRIMO, debiting its saldo
+shopping_1 = receive([[BRIMO]]/saldo, 20000)
 ```
 
 - `send(source_cell, amount, [[Target]]/target_key)` is written in the note
@@ -385,7 +388,7 @@ belanja_1 = receive([[BRIMO]]/saldo, 20000)
   on its own cell without changing the source balance. Plain `[[Note]]/key`
   reads see the source's settled balance after movements, so summaries stay
   truthful. The finance example: `BRIMO` holds `saldo = 300000`; after
-  `Belanja` receives `65000`, `[[BRIMO]]/saldo` reads `235000`.
+  `Shopping` receives `65000`, `[[BRIMO]]/saldo` reads `235000`.
 
 In the app:
 
@@ -669,7 +672,7 @@ balance = round(total_in - total_out, 2)
   totals named `total_in` / `total_out` so they are not summed themselves.
 - Optional descriptions live in `memo_in_N` / `memo_out_N` text cells.
 - Dated, categorised entries: add `date_in_N = "2026-12-01"` and
-  `cat_in_N = "gaji"` next to an entry (same for `out_N`); the editor then
+  `cat_in_N = "salary"` next to an entry (same for `out_N`); the editor then
   shows a **RECAP** panel with money in and out per month, newest first, and a
   per-category breakdown under each month (biggest spending first, undated
   entries under `no date`, uncategorised ones under `other`).
@@ -686,7 +689,7 @@ balance = round(total_in - total_out, 2)
   Keep separate vaults for separate books, or one vault with several wallet
   notes — both work.
 - **Tasks**: any note with `task_N = "text"` cells (optionally `status_N`,
-  `due_N`, `blocker_N`; `tenggat_N` / `penghambat_N` are accepted aliases)
+  `due_N`, `blocker_N`; legacy aliases `tenggat_N` / `penghambat_N` are still accepted)
   shows a **TASKS** panel grouped by status (`todo` when `status_N` is
   missing, `in progress`, `blocked`, `review`, `done`, then any other
   status), earliest due date first, overdue dates marked red and blockers
@@ -744,7 +747,7 @@ balance = round(total_in - total_out, 2)
    `receive([[Source]]/key, amount)`; `send` adds a `send_N = send(key, amount,
    [[Target]]/to_key)` transaction line to the source and credits the target
    (creating the target cell with `0` when missing). In the finance vault,
-   `Belanja` uses `receive` from `BRIMO` so `BRIMO/saldo` drops from `300000`
+   `Shopping` uses `receive` from `BRIMO` so `BRIMO/saldo` drops from `300000`
    to `235000` after `65000` of spending.
 
 ## Backup & restore
@@ -953,7 +956,7 @@ Example MCP client config (OpenCode):
 
 ## CHANGELOG
 
-### beta2.0-7 (Tahap A + B: tahan lama & onboarding)
+### beta2.0-7 (Stage A + B: durability & onboarding)
 
 - **Atomic writes everywhere** — notes, settings, vault book, history and
   trash entries are written to a temp file and renamed, so a crash or power
@@ -976,9 +979,9 @@ Example MCP client config (OpenCode):
   chain, tasks, transactions, backups and where the user guide lives.
 - **What's new** — after an update, a one-time "WHAT'S NEW" sheet summarises
   the changes and the migration (none needed); it only shows once per release.
-- **Full sample vaults** — `NEW VAULT` templates now offer *kerangka*
-  (3-note framework) or *contoh lengkap*: a full, believable vault per use
-  (coding / second brain / planning / cerita / finansial) with linked notes,
+- **Full sample vaults** — `NEW VAULT` templates now offer a *skeleton*
+  (3-note framework) or a *full sample*: a full, believable vault per use
+  (coding / second brain / planning / story / finance) with linked notes,
   worked data cells, tasks and ledgers. MCP `create_vault` / `apply_template`
   gained a `mode` argument (`skeleton` / `full`).
 - **`pixelflow doctor`** — CLI (`pixelflow doctor [--json] [vault]`, exit 0/1),
@@ -1007,10 +1010,10 @@ Example MCP client config (OpenCode):
 
 ### beta2.0-6
 
-- Fase 7 release engineering: launcher polish, transfer semantics, MCP backup
+- Phase 7 release engineering: launcher polish, transfer semantics, MCP backup
   tools, packaging and the public release pipeline (see release notes).
 
-## Migrasi / upgrading
+## Upgrading
 
 - **Arch package or AppImage**: both formats contain the same beta2.0-7
   build; pick whichever suits your system. Vaults and settings are shared
