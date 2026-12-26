@@ -1,8 +1,8 @@
 # PIXELFLOW
 
-![PIXELFLOW beta2.3](banner.png)
+![PIXELFLOW](banner.png)
 
-**beta2.3-1**
+**beta2.4-1**
 
 Take notes and see how they connect. Pixelflow turns your Markdown notes into
 an interactive map. Your files stay on your computer.
@@ -46,7 +46,7 @@ database.
   backups, and the data-format marker.
 - **Backup**: automatic daily backup to `~/PixelflowBackups` (change it in
   SETTINGS → BACKUP & HISTORY). Restore through **Vault menu → Restore Backup**.
-  To see previous versions of a note, open **Details → History**.
+  To see previous versions of a note, open **Details → Version History**.
 - **Migrating from an old version**: no special steps — open the vault as
   usual; the markdown format does not change and automatic backups start
   right away.
@@ -56,11 +56,11 @@ The full reference (in English) follows below.
 ## Install (Arch Linux, pacman)
 
 PIXELFLOW is distributed as a prebuilt Arch Linux package (no source code).
-Download `pixelflow-beta2.3-1-x86_64.pkg.tar.zst` from
+Download `pixelflow-beta2.4-1-x86_64.pkg.tar.zst` from
 [Releases](https://github.com/amel111/pixelflow/releases), then install it:
 
 ```sh
-sudo pacman -U pixelflow-beta2.3-1-x86_64.pkg.tar.zst
+sudo pacman -U pixelflow-beta2.4-1-x86_64.pkg.tar.zst
 ```
 
 The package installs `pixelflow`, `pixelflow-mcp`, the desktop entry and the
@@ -77,23 +77,23 @@ PIXELFLOW_LAUNCHER=0 pixelflow   # skip the launcher
 
 ### Fedora (DNF, x86_64)
 
-Download `pixelflow-beta2.3-1-x86_64.rpm` from
+Download `pixelflow-beta2.4-1-x86_64.rpm` from
 [Releases](https://github.com/amel111/pixelflow/releases). The RPM is built
 for Fedora 43; install it with DNF to resolve desktop dependencies:
 
 ```sh
-sudo dnf install ./pixelflow-beta2.3-1-x86_64.rpm
+sudo dnf install ./pixelflow-beta2.4-1-x86_64.rpm
 ```
 
 ### AppImage (x86_64 Linux)
 
-The same release also ships `pixelflow-beta2.3-1-x86_64.AppImage` — one
+The same release also ships `pixelflow-beta2.4-1-x86_64.AppImage` — one
 portable file for glibc 2.43 or newer, no installation or root needed:
 
 ```sh
-chmod +x pixelflow-beta2.3-1-x86_64.AppImage
-./pixelflow-beta2.3-1-x86_64.AppImage                # launcher (recents / new vault)
-./pixelflow-beta2.3-1-x86_64.AppImage ~/SomeFolder   # open a vault directly
+chmod +x pixelflow-beta2.4-1-x86_64.AppImage
+./pixelflow-beta2.4-1-x86_64.AppImage                # launcher (recents / new vault)
+./pixelflow-beta2.4-1-x86_64.AppImage ~/SomeFolder   # open a vault directly
 ```
 
 The AppImage contains `pixelflow`, `pixelflow-mcp`, the desktop entry, icons
@@ -109,9 +109,9 @@ The release notes list the SHA-256 for each download. Check the file you
 downloaded before installing:
 
 ```sh
-sha256sum pixelflow-beta2.3-1-x86_64.pkg.tar.zst
-sha256sum pixelflow-beta2.3-1-x86_64.rpm
-sha256sum pixelflow-beta2.3-1-x86_64.AppImage
+sha256sum pixelflow-beta2.4-1-x86_64.pkg.tar.zst
+sha256sum pixelflow-beta2.4-1-x86_64.rpm
+sha256sum pixelflow-beta2.4-1-x86_64.AppImage
 ```
 
 ### Uninstall
@@ -538,14 +538,21 @@ saved to `~/.config/pixelflow/settings.json` (override the file with
   many ride each path, default 1×), **particle speed** (0.25–3.0× travel
   multiplier, default 1×), **particle size** (0.5–2.0× square and trail scale,
   default 1×) and **particle trail** (fading tail on/off, default on).
-- **CANVAS** — grid dots, bottom-right key hints, editor overlay width
+- **CANVAS** — **Appearance** presets for the launcher, workspace, and note
+  editor. Dark themes are **Original** (true black and orange, default),
+  **Midnight** (navy and blue), and **Moss** (forest and green). Light themes
+  are **Light** (warm paper and orange), **Sky** (blue), **Mint** (teal),
+  **Lavender** (violet), and **Rose** (pink).
+  Also controls grid dots, bottom-right key hints, and editor overlay width
   (32–52% of the window, clamped 380–640 px).
 - **LAYOUT** — choose an **Arrangement** by clicking its diagram preview
   (`RING` default, `GROUPS`, `MIND MAP`, `FLOWCHART`). **Groups and Links**
   contains the grouping toggle (`SHOW GROUPS`) with
   `GROUP MODE` chips (`SMART` default / `FOLDERS` / `AUTO`), and **group title
   size** (0.5–1.8×, default **0.78** so group headers are quieter than before;
-  it scales the header name and count lettering).
+  it scales the header name and count lettering). At distant zoom levels,
+  long group names and the central vault title shorten to fit their plates;
+  hover a group header to read its full name and note count.
 - **BLOCKS** — how note blocks are drawn on the graph canvas (`PIXEL` default
   = plain square blocks, `CIRCLE` = solid round blocks)
   with a live `NOTE / LINKED / HUB` preview, **block size**
@@ -814,7 +821,7 @@ zip), and restoring always verifies before touching the folder.
 
 - Every save keeps the previous version under `<vault>/.history/<Note>/<unix>.md`
   (throttled to one snapshot per 5 minutes while typing). Open a note and choose
-  **Details → History** to list, preview and restore versions.
+  **Details → Version History** to list, preview and restore versions.
 - Deleted notes move to `<vault>/.trash/` and are pruned after
   `TRASH DAYS` (default 30). Both folders are skipped by backups, search and
   the graph.
@@ -841,7 +848,7 @@ counts, parse errors and the app version + release tag
 (`format: md-v1`). Every line is OK / WARN / FAIL with a concrete fix hint:
 
 ```
-PIXELFLOW doctor  ·  beta2.3 (beta2.3-1)  ·  format md-v1
+PIXELFLOW doctor  ·  beta2.4 (beta2.4-1)  ·  format md-v1
 vault    /home/you/PixelflowVault
 7 checks · 1 warning
   OK   vault readable        12 notes, 20 links, 3 data values, 0 parse errors
@@ -943,7 +950,8 @@ existing key), `rename_data` (`title`, `key`, `new_key`; refused while other
 cells still read the old key), `delete_data` (`title`, `key`; same dependency
 guard), `remove_transfer` (`title`, `key`; only live `[[Note]]/key` cells),
 `get_settings`, `update_settings` (`settings` patch; rejects unknown keys,
-wrong types and out-of-range values with no partial write; supports
+wrong types and out-of-range values with no partial write; supports `theme`
+(`original`, `midnight`, `moss`, `light`, `sky`, `mint`, `lavender`, `rose`),
 `block_size`, `path_size`, `title_size`, `block_color` (hex like
 `"#ff8a38"`), `show_packets`, `particle_density`, `particle_speed`,
 `particle_size`, `particle_trail`, `show_groups`, `group_mode`), `open_settings`
@@ -981,6 +989,17 @@ Example MCP client config (OpenCode):
 ```
 
 ## CHANGELOG
+
+### beta2.4-1
+
+- **Appearance** — eight live-switching presets in Settings → Canvas,
+  including Light, Sky, Mint, Lavender, and Rose. Original stays the default.
+- **Graph labels** — group titles and the Mind Map vault title fit their
+  cards at distant zoom levels. Ring zoom is steadier.
+- **Launcher and notes** — animated vault previews, clearer note tabs, and
+  separate Version History and Transaction History panels. Successful SEND
+  receipts are kept in Edit Source and Transaction History.
+- **Wayland** — the native file and folder picker opens as a child of Pixelflow.
 
 ### beta2.3-1
 
@@ -1096,6 +1115,8 @@ Example MCP client config (OpenCode):
 
 - **Arch package, Fedora RPM, or AppImage**: pick the format for your system.
   Vaults and settings (`~/.config/pixelflow/`) are shared.
+- **beta2.3-1 → beta2.4-1**: install the updated package or replace the AppImage.
+  No vault migration is required.
 - **beta2.2-2 → beta2.3-1**: install the updated package or replace the AppImage.
   No vault migration is required.
 - **beta2.2-1 → beta2.2-2**: install the updated package or replace the AppImage.
