@@ -1,8 +1,8 @@
 # PIXELFLOW
 
-![PIXELFLOW beta2.0](banner.png)
+![PIXELFLOW beta2.1](banner.png)
 
-**beta2.0-7**
+**beta2.1-1**
 
 A local-first note graph that moves like a training run. Obsidian-style markdown
 vault, wiki links, note editor, and a living graph made of crisp square pixels.
@@ -46,11 +46,11 @@ The full reference (in English) follows below.
 ## Install (Arch Linux, pacman)
 
 PIXELFLOW is distributed as a prebuilt Arch Linux package (no source code).
-Download `pixelflow-beta2.0-7-x86_64.pkg.tar.zst` from
+Download `pixelflow-beta2.1-1-x86_64.pkg.tar.zst` from
 [Releases](https://github.com/amel111/pixelflow/releases), then install it:
 
 ```sh
-sudo pacman -U pixelflow-beta2.0-7-x86_64.pkg.tar.zst
+sudo pacman -U pixelflow-beta2.1-1-x86_64.pkg.tar.zst
 ```
 
 The package installs `pixelflow`, `pixelflow-mcp`, the desktop entry and the
@@ -61,18 +61,19 @@ and can be started from a terminal:
 ```sh
 pixelflow                 # opens the launcher (recents / new vault)
 pixelflow ~/SomeFolder    # opens that vault directly
+pixelflow ~/SomeFolder/Note.md   # opens the note in Markdown preview
 PIXELFLOW_LAUNCHER=0 pixelflow   # skip the launcher
 ```
 
 ### AppImage (any glibc Linux)
 
-The same release also ships `pixelflow-beta2.0-7-x86_64.AppImage` — one
+The same release also ships `pixelflow-beta2.1-1-x86_64.AppImage` — one
 portable file, no installation or root needed:
 
 ```sh
-chmod +x pixelflow-beta2.0-7-x86_64.AppImage
-./pixelflow-beta2.0-7-x86_64.AppImage                # launcher (recents / new vault)
-./pixelflow-beta2.0-7-x86_64.AppImage ~/SomeFolder   # open a vault directly
+chmod +x pixelflow-beta2.1-1-x86_64.AppImage
+./pixelflow-beta2.1-1-x86_64.AppImage                # launcher (recents / new vault)
+./pixelflow-beta2.1-1-x86_64.AppImage ~/SomeFolder   # open a vault directly
 ```
 
 The AppImage contains `pixelflow`, `pixelflow-mcp`, the desktop entry, icons
@@ -88,15 +89,15 @@ Every release lists the SHA-256 of the `.pkg.tar.zst` and the `.AppImage` in
 the release notes. Check the file before installing:
 
 ```sh
-sha256sum pixelflow-beta2.0-7-x86_64.pkg.tar.zst
-sha256sum pixelflow-beta2.0-7-x86_64.AppImage
+sha256sum pixelflow-beta2.1-1-x86_64.pkg.tar.zst
+sha256sum pixelflow-beta2.1-1-x86_64.AppImage
 # both must match the sha256 printed on the release page
 ```
 
 ### PKGBUILD / AUR
 
 The Arch package is built from `packaging/PKGBUILD` in the source repository
-(`pkgver=beta2.0`, `pkgrel=7`) and reuses the release binary. It is not
+(`pkgver=beta2.1`, `pkgrel=1`) and reuses the release binary. It is not
 published to the AUR; build locally with `packaging/build.sh` or install the
 prebuilt package from Releases.
 
@@ -124,9 +125,9 @@ modified age.
   filter, `Ctrl+,` settings, `Ctrl+Q` quit. `Esc` clears the filter.
 - **Actions**: `NEW VAULT...` asks for a name (default
   `~/PixelflowVaults/<name>`) and creates the folder with starter notes;
-  `OPEN VAULT...` accepts any existing folder; `CREATE SAMPLE VAULT` builds a
+  `OPEN VAULT...` accepts a folder or a `.md` file; `CREATE SAMPLE VAULT` builds a
   small demo vault (`~/PixelflowVaults/Pixelflow Sample`) with data, links and
-  ledgers. Drag & drop a folder onto the window to add and open it.
+  ledgers. Drop a folder onto the launcher, or drop a `.md` file onto the app.
 - **Recents**: click a row to select, double-click or `Enter` to open, `×` or
   `Delete` removes it from recents (the folder on disk is untouched). Missing
   folders are shown but need removing before opening.
@@ -138,6 +139,20 @@ modified age.
   `◂ LAUNCHER / CHANGE VAULT` to return to the home screen or switch vaults;
   the control socket and MCP server stay alive while the launcher is showing
   (`status` reports `"mode":"launcher"`, `open_vault` enters a vault).
+
+## Opening and previewing Markdown
+
+Open a `.md` file from `OPEN VAULT...`, drag it onto the app, or pass its path
+on the command line. If PIXELFLOW is installed with its desktop entry, it also
+appears as an **Open With** option in the file manager. A note in a known vault
+opens in that vault; otherwise PIXELFLOW uses the file's containing folder as
+the vault. The note opens in place.
+
+Existing notes open in Markdown preview. Click `EDIT SOURCE` to edit the
+Markdown, or `PREVIEW` to go back. New notes open in the source editor so you
+can start typing right away. The preview renders headings, emphasis, lists,
+blockquotes, inline and fenced code, and links to web pages or notes in the
+same vault. It also supports `[[wiki links]]` and leaves the source unchanged.
 
 ## What it does
 
@@ -815,7 +830,7 @@ counts, parse errors and the app version + release tag
 (`format: md-v1`). Every line is OK / WARN / FAIL with a concrete fix hint:
 
 ```
-PIXELFLOW doctor  ·  beta2.0 (beta2.0-7)  ·  format md-v1
+PIXELFLOW doctor  ·  beta2.1 (beta2.1-1)  ·  format md-v1
 vault    /home/you/PixelflowVault
 7 checks · 1 warning
   OK   vault readable        12 notes, 20 links, 3 data values, 0 parse errors
@@ -956,6 +971,31 @@ Example MCP client config (OpenCode):
 
 ## CHANGELOG
 
+### beta2.1-1
+
+- **Open `.md` files directly** — from `OPEN VAULT...`, by dragging a `.md`
+  file onto the app, from the command line (`pixelflow ~/Vault/Note.md`), or
+  through the file manager's **Open With** menu (the desktop entry now handles
+  Markdown files). A note in a known vault opens in that vault; otherwise the
+  file's folder becomes the vault. `.md` / `.MD` extensions both work.
+- **Markdown preview** — render headings, emphasis, lists, numbered lists,
+  blockquotes, inline styles, fenced code and links. Web links open in the
+  browser; `[[wiki links]]` jump to notes in the same vault, and Markdown
+  links to local `.md` files open them too. The preview is offline, never
+  loads remote images or runs HTML, and never changes the source file.
+- **Preview by default** — existing notes now open in Markdown preview; click
+  `EDIT SOURCE` to edit and `PREVIEW` to return. New notes still open in the
+  source editor so you can type right away.
+- **English-only interface** — onboarding, help sheet, WHAT'S NEW, command
+  palette, toasts/errors, starter templates, full sample vaults and the README
+  are English. Template ids (`coding`, `second-brain`, `planning`, `cerita`,
+  `finansial`), legacy aliases and data conventions (`saldo`, `in_N`, `out_N`,
+  `task_N`, `status_N`, `due_N`, `blocker_N`) stay compatible.
+- **Release guard** — 106 library tests + 45 binary tests + 1 smoke
+  integration test pass (152 total).
+- **Distribution** — Arch package (`pkgrel=1`) and portable AppImage
+  (`pixelflow-beta2.1-1-x86_64.AppImage`) contain the same beta2.1-1 build.
+
 ### beta2.0-7 (Stage A + B: durability & onboarding)
 
 - **Atomic writes everywhere** — notes, settings, vault book, history and
@@ -1015,9 +1055,14 @@ Example MCP client config (OpenCode):
 
 ## Upgrading
 
-- **Arch package or AppImage**: both formats contain the same beta2.0-7
+- **Arch package or AppImage**: both formats contain the same beta2.1-1
   build; pick whichever suits your system. Vaults and settings are shared
   (`~/.config/pixelflow/`), so you can switch between them freely.
+- **beta2.0-7 → beta2.1-1**: no manual steps. Existing notes open in Markdown
+  preview by default; click `EDIT SOURCE` to edit. New notes open in the
+  source editor. You can open a `.md` file directly from `OPEN VAULT...`, the
+  file manager's **Open With** menu, drag-and-drop, or the command line. The
+  data format is unchanged (`md-v1`).
 - **beta2.0-5 → beta2.0-6**: no manual steps. Install the new package, start
   `pixelflow` and open your vault as usual — notes stay plain markdown.
 - **beta2.0-6 → beta2.0-7**: no manual steps either. On first start the app
