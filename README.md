@@ -1,8 +1,8 @@
 # PIXELFLOW
 
-![PIXELFLOW beta2.2](banner.png)
+![PIXELFLOW beta2.3](banner.png)
 
-**beta2.2-2**
+**beta2.3-1**
 
 Take notes and see how they connect. Pixelflow turns your Markdown notes into
 an interactive map. Your files stay on your computer.
@@ -56,11 +56,11 @@ The full reference (in English) follows below.
 ## Install (Arch Linux, pacman)
 
 PIXELFLOW is distributed as a prebuilt Arch Linux package (no source code).
-Download `pixelflow-beta2.2-2-x86_64.pkg.tar.zst` from
+Download `pixelflow-beta2.3-1-x86_64.pkg.tar.zst` from
 [Releases](https://github.com/amel111/pixelflow/releases), then install it:
 
 ```sh
-sudo pacman -U pixelflow-beta2.2-2-x86_64.pkg.tar.zst
+sudo pacman -U pixelflow-beta2.3-1-x86_64.pkg.tar.zst
 ```
 
 The package installs `pixelflow`, `pixelflow-mcp`, the desktop entry and the
@@ -77,23 +77,23 @@ PIXELFLOW_LAUNCHER=0 pixelflow   # skip the launcher
 
 ### Fedora (DNF, x86_64)
 
-Download `pixelflow-beta2.2-2-x86_64.rpm` from
+Download `pixelflow-beta2.3-1-x86_64.rpm` from
 [Releases](https://github.com/amel111/pixelflow/releases). The RPM is built
 for Fedora 43; install it with DNF to resolve desktop dependencies:
 
 ```sh
-sudo dnf install ./pixelflow-beta2.2-2-x86_64.rpm
+sudo dnf install ./pixelflow-beta2.3-1-x86_64.rpm
 ```
 
 ### AppImage (x86_64 Linux)
 
-The same release also ships `pixelflow-beta2.2-2-x86_64.AppImage` — one
+The same release also ships `pixelflow-beta2.3-1-x86_64.AppImage` — one
 portable file for glibc 2.43 or newer, no installation or root needed:
 
 ```sh
-chmod +x pixelflow-beta2.2-2-x86_64.AppImage
-./pixelflow-beta2.2-2-x86_64.AppImage                # launcher (recents / new vault)
-./pixelflow-beta2.2-2-x86_64.AppImage ~/SomeFolder   # open a vault directly
+chmod +x pixelflow-beta2.3-1-x86_64.AppImage
+./pixelflow-beta2.3-1-x86_64.AppImage                # launcher (recents / new vault)
+./pixelflow-beta2.3-1-x86_64.AppImage ~/SomeFolder   # open a vault directly
 ```
 
 The AppImage contains `pixelflow`, `pixelflow-mcp`, the desktop entry, icons
@@ -109,9 +109,9 @@ The release notes list the SHA-256 for each download. Check the file you
 downloaded before installing:
 
 ```sh
-sha256sum pixelflow-beta2.2-2-x86_64.pkg.tar.zst
-sha256sum pixelflow-beta2.2-2-x86_64.rpm
-sha256sum pixelflow-beta2.2-2-x86_64.AppImage
+sha256sum pixelflow-beta2.3-1-x86_64.pkg.tar.zst
+sha256sum pixelflow-beta2.3-1-x86_64.rpm
+sha256sum pixelflow-beta2.3-1-x86_64.AppImage
 ```
 
 ### Uninstall
@@ -139,11 +139,16 @@ modified age.
   `S` try the demo, `Delete` remove the selected recent, `/` focus the
   filter, `Ctrl+,` settings, `Ctrl+Q` quit. `Esc` clears the filter.
 - **Actions**: **New Vault** asks for a name (default
-  `~/PixelflowVaults/<name>`). Start with an empty vault, choose **Starter notes**,
+  `~/PixelflowVaults/<name>`). Use **Select Folder** to choose a different empty
+  folder. Start with an empty vault, choose **Starter notes**,
   or pick a template. In an empty vault, click **Create Your First Note**.
-  **Open Folder or Note** accepts a folder or a `.md` file. **Try Demo** opens
+  **Open Folder** opens the desktop folder picker. **Open Note or Path** lets
+  you browse for Markdown or enter a path manually. **Try Demo** opens
   four linked notes with a packing list and a budget that updates when you
   change a cost. Drop a folder or a `.md` file onto the app to open it.
+  On Linux, the picker uses the desktop's file chooser through XDG Desktop
+  Portal, with Zenity as a fallback. The sidebar folder menu's **Open in File
+  Manager** opens that folder in your default file manager.
 - **Recents**: click a row to select, double-click or `Enter` to open, `×` or
   `Delete` removes it from recents (the folder on disk is untouched). Missing
   folders are shown but need removing before opening.
@@ -157,7 +162,7 @@ modified age.
 
 ## Opening and previewing Markdown
 
-Open a `.md` file from **Open Folder or Note**, drag it onto the app, or pass its path
+Open a `.md` file from **Open Note or Path → Select Markdown**, drag it onto the app, or pass its path
 on the command line. If PIXELFLOW is installed with its desktop entry, it also
 appears as an **Open With** option in the file manager. A note in a known vault
 opens in that vault; otherwise PIXELFLOW uses the file's containing folder as
@@ -475,7 +480,7 @@ and **New Note** opens a new note in the selected folder, ready to type.
 - **Vault menu**: click **Vault menu** to see
   the vault menu: current vault name and path, `NEW VAULT...` (name + folder,
   defaults to `~/PixelflowVaults/<name>`; choose an empty vault, starter notes, or a template),
-  **Open Folder or Note**, `RECENT VAULTS` (up to five, current
+  **Open Folder**, **Open Note or Path**, `RECENT VAULTS` (up to five, current
   marked `●`, stored in `vaults.json` beside the settings file), `REVEAL FOLDER`
   (opens the vault folder in the file manager) and `RESCAN VAULT`. Outside click
   or `Esc` closes it. Switching vault resets the editor, search, transfer, data
@@ -836,7 +841,7 @@ counts, parse errors and the app version + release tag
 (`format: md-v1`). Every line is OK / WARN / FAIL with a concrete fix hint:
 
 ```
-PIXELFLOW doctor  ·  beta2.2 (beta2.2-2)  ·  format md-v1
+PIXELFLOW doctor  ·  beta2.3 (beta2.3-1)  ·  format md-v1
 vault    /home/you/PixelflowVault
 7 checks · 1 warning
   OK   vault readable        12 notes, 20 links, 3 data values, 0 parse errors
@@ -977,6 +982,15 @@ Example MCP client config (OpenCode):
 
 ## CHANGELOG
 
+### beta2.3-1
+
+- **Open Folder** — choose a vault with the desktop folder picker. New Vault
+  and Restore Backup also let you select a destination folder.
+- **Open Note or Path** — select a Markdown file in the desktop picker or
+  continue entering paths manually.
+- **Open in File Manager** — right-click a folder in the sidebar to open it
+  with the system default file manager.
+
 ### beta2.2-2
 
 - **Groups** — thinner links in busy overviews, readable headers, and
@@ -1082,6 +1096,8 @@ Example MCP client config (OpenCode):
 
 - **Arch package, Fedora RPM, or AppImage**: pick the format for your system.
   Vaults and settings (`~/.config/pixelflow/`) are shared.
+- **beta2.2-2 → beta2.3-1**: install the updated package or replace the AppImage.
+  No vault migration is required.
 - **beta2.2-1 → beta2.2-2**: install the updated package or replace the AppImage.
   No vault migration is required.
 - **beta2.1-1 → beta2.2-1**: no manual migration. Open your vault as usual.
