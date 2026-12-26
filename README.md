@@ -61,14 +61,33 @@ pixelflow ~/SomeFolder    # opens that vault directly
 PIXELFLOW_LAUNCHER=0 pixelflow   # skip the launcher
 ```
 
+### AppImage (any glibc Linux)
+
+The same release also ships `pixelflow-beta2.0-7-x86_64.AppImage` — one
+portable file, no installation or root needed:
+
+```sh
+chmod +x pixelflow-beta2.0-7-x86_64.AppImage
+./pixelflow-beta2.0-7-x86_64.AppImage                # launcher (recents / new vault)
+./pixelflow-beta2.0-7-x86_64.AppImage ~/SomeFolder   # open a vault directly
+```
+
+The AppImage contains `pixelflow`, `pixelflow-mcp`, the desktop entry, icons
+and this README. It needs FUSE 2 (`libfuse2` on Debian/Ubuntu, `fuse2` on
+Arch); without FUSE, add `--appimage-extract-and-run` or set
+`APPIMAGE_EXTRACT_AND_RUN=1`. System libraries it loads via dlopen (X11 or
+Wayland, OpenGL/Mesa) come from your desktop as usual. To update, replace the
+file; to remove it, simply delete it.
+
 ### Verify the download (SHA-256)
 
-Every release lists the SHA-256 of the `.pkg.tar.zst` in the release notes.
-Check the file before installing:
+Every release lists the SHA-256 of the `.pkg.tar.zst` and the `.AppImage` in
+the release notes. Check the file before installing:
 
 ```sh
 sha256sum pixelflow-beta2.0-7-x86_64.pkg.tar.zst
-# must match the sha256 printed on the release page
+sha256sum pixelflow-beta2.0-7-x86_64.AppImage
+# both must match the sha256 printed on the release page
 ```
 
 ### PKGBUILD / AUR
@@ -982,8 +1001,8 @@ Example MCP client config (OpenCode):
   and GitHub Actions CI (Ubuntu, egui libs, `cargo test --locked` + release
   build) run before every release.
 - **Distribution** — SHA-256 alongside every release asset, PKGBUILD in the
-  source repo (`pkgrel=7`), uninstall and verification instructions in this
-  README.
+  source repo (`pkgrel=7`), a portable **AppImage** (`pixelflow-beta2.0-7-x86_64.AppImage`),
+  uninstall and verification instructions in this README.
 - 106 library tests + 44 binary tests + 1 smoke integration test pass.
 
 ### beta2.0-6
@@ -993,6 +1012,9 @@ Example MCP client config (OpenCode):
 
 ## Migrasi / upgrading
 
+- **Arch package or AppImage**: both formats contain the same beta2.0-7
+  build; pick whichever suits your system. Vaults and settings are shared
+  (`~/.config/pixelflow/`), so you can switch between them freely.
 - **beta2.0-5 → beta2.0-6**: no manual steps. Install the new package, start
   `pixelflow` and open your vault as usual — notes stay plain markdown.
 - **beta2.0-6 → beta2.0-7**: no manual steps either. On first start the app
