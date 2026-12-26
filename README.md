@@ -101,7 +101,7 @@ and this README. It needs FUSE 2 (`libfuse2` on Debian/Ubuntu, `fuse2` on
 Arch); without FUSE, add `--appimage-extract-and-run` or set
 `APPIMAGE_EXTRACT_AND_RUN=1`. System libraries it loads via dlopen (X11 or
 Wayland, OpenGL/Mesa) come from your desktop as usual. To update, replace the
-file; to remove it, simply delete it.
+file. See [Uninstall](#uninstall) for removal instructions.
 
 ### Verify the download (SHA-256)
 
@@ -116,16 +116,29 @@ sha256sum pixelflow-beta2.4-1-x86_64.AppImage
 
 ### Uninstall
 
+Close Pixelflow first, then follow the instructions for the format you used.
+
+**Arch Linux (`.pkg.tar.zst`)**
+
 ```sh
-sudo pacman -Rns pixelflow
-# Fedora:
+sudo pacman -R pixelflow
+```
+
+**Fedora (`.rpm`)**
+
+```sh
 sudo dnf remove pixelflow
 ```
 
-This removes the binaries, desktop entry, icons and packaged README. Your
-vaults, settings (`~/.config/pixelflow/`) and backups (`~/PixelflowBackups/`)
-are user data and are left untouched — delete those folders yourself only if
-you are sure.
+**AppImage**
+
+Delete `pixelflow-beta2.4-1-x86_64.AppImage` from the folder where you saved
+it. No administrator access is needed. If you used an AppImage manager to add
+Pixelflow to your application menu, remove that integration through the same
+manager.
+
+These steps leave your vaults, settings (`~/.config/pixelflow/`), and backups
+(`~/PixelflowBackups/`) on disk.
 
 ## Launcher (home screen)
 
